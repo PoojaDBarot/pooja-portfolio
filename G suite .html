@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>@charset "UTF-8";:root{--easeInOutCubic:cubic-bezier(0.645, 0.045, 0.355, 1);--transition-default:all 0.3s var(--easeInOutCubic);--error:#f23a3a;--yellow:#f3ab3c;--blue:#4291e3;--ribbon:#006fff;--googleBlue:#4387f4;--purple:#a673ea;--violet:#714776;--magnolia:#e8e6f0;--white:#ffffff;--ghost:#f8f7fc;--whisper:#f3f2f9;--gallery:#efefef;--silver:#c4c4c4;--pewter:#b8b8b8;--gray:#898989;--dove:#717171;--road:#636365;--davys:#4c4c4c;--shark:#2a2a2f;--whale:#25262b;--raisin:#212125;--night:#161616;--midnight:#131313;--black:#000000;--base1:var(--white);--base2:var(--ghost);--base3:var(--whisper);--base4:var(--violet);--base5:var(--raisin);--base6:#1b1b1d;--pagetitle:var(--raisin);--pagetitleBold:var(--blue);--pagesubtitle:var(--dove);--sectionTitle:var(--whale);--groupTitle:var(--black);--sidebar-title:var(--black);--heading:var(--black);--subheadingBold:var(--blue);--textPrimary:var(--davys);--textPrimary-bold:var(--whale);--textPrimary-dark:var(--pewter);--textPrimary-dark-bold:var(--white);--text-callout:var(--blue);--link:var(--ribbon);--icon:var(--silver);--placeholder:var(--gray);--componentShadow:hsla(0, 0%, 80%, 0.3) 0 4px 0,hsla(0, 0%, 66%, 0.1) 0 6px 30px;--boxShadow:hsla(0, 0%, 0%, 0.05) 0 2px 4px,hsla(0, 0%, 0%, 0.1) 0 2px 20px;--button:var(--white);--button-bg:var(--blue);--button-focus-border:var(--white);--input:var(--black);--input-border:var(--black);--focus-outline-color:var(--blue);--skip-link-color:var(--header-nav-color-hover);--text-selection:var(--white);--text-selection-bg:var(--blue);--modal-bg:var(--raisin);--modal-logo:var(--white);--modal-close-icon:var(--road);--modal-form-bg:var(--shark);--modal-form-border:#353535;--modal-form-input-bg:var(--raisin);--modal-form-select-arrow-bg:var(--modal-form-select-arrow-bg);--modal-form-select-arrow:var(--davys);--modal-form-select-placeholder:var(--gray);--modal-form-label:#c0c0c0;--modal-form-basic-input:var(--white);--modal-form-infobox:var(--white);--modal-form-infobox-border:hsl(0 0% 100% / 0.5);--modal-form-loading-orb:var(--blue);--modal-form-selection:var(--white);--modal-form-selection-bg:var(--blue);--modal-form-shadow:hsla(0 0% 0% / 20%) 0 10px 30px;--modal-quote-heading:var(--white);--nira-section-callout:var(--blue);--sidebarNav-bg-hover:#e6edf9;--disclaimer:var(--white);--disclaimer-link:currentColor}:root{--nira-font-stack:"Inter",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;--top-docs-font-stack:"Roboto",Helvetica,Arial,sans-serif;--regular:400;--medium:500;--semibold:600;--bold:700}h1,h2,h3,p{margin:0;padding:0}a{color:var(--link);text-decoration:none}ul{margin:0;padding:0}ul{list-style:none}.button,button{display:flex;align-items:center;justify-content:center;margin:0;padding:0;width:auto;font-family:var(--font-stack);line-height:1.2;text-align:center;text-decoration:none;vertical-align:middle;white-space:nowrap;border:none;background:0 0;user-select:none;outline:0;cursor:pointer;appearance:none;-webkit-appearance:none}:root{--font-stack:var(--nira-font-stack)}html{height:100%;box-sizing:border-box;-webkit-text-size-adjust:100%;scroll-behavior:smooth}*,:after,:before{box-sizing:inherit}body{margin:0;padding:0;width:100%;min-width:0;min-height:100%;color:var(--textPrimary);font-family:var(--font-stack);font-size:16px;font-weight:var(--regular);line-height:30px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:var(--base1);overscroll-behavior:none}:focus{outline:0}:focus-visible{outline-offset:5px;outline:var(--focus-outline-color) dashed medium}.screen-reader-text{position:absolute;clip:rect(1px,1px,1px,1px);padding:0;border:0;height:1px;width:1px;overflow:hidden}.skip-link{position:absolute!important;top:0;left:50%;z-index:999!important;transform:translate(-50%,-100%);padding:30px 36px 0;width:max-content;color:var(--skip-link-color);font-size:15px;transition:all .15s linear;outline-offset:-16px}.skip-link__text{position:relative;padding:0 10px;background-color:var(--skip-link-bg)}#content{scroll-snap-margin-top:30px;scroll-margin-top:30px}.layout--standard{display:flex;flex-flow:column;justify-content:flex-start;align-items:center}[data-css-icon]{--icon-size:18px;--size:18px;--c:currentColor;--stroke:2px;position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--size);height:var(--size);box-sizing:border-box;pointer-events:none}[data-css-icon]:after,[data-css-icon]:before{background:var(--modal-close-icon);content:"";height:var(--stroke);position:absolute;width:var(--size);transform-origin:50% 50%;transition:all .25s var(--easeInOutCubic)}[data-css-icon*=cross]:before{transform:rotate(45deg)}[data-css-icon*=cross]:after{transform:rotate(135deg)}.blog-title{color:var(--blog-heading);font-size:24px;line-height:29px;font-weight:var(--bold)}.post__content p{margin-bottom:20px;color:var(--blog-copy);font-size:16px;line-height:30px}.post__content p:last-of-type{margin-bottom:0}.post__content blockquote{margin:0 0 30px;padding:20px 28px;font-style:italic;border-radius:5px;background:var(--blog-blockquote-bg);box-shadow:var(--componentShadow)}.post__content blockquote p{margin-bottom:0!important}.post__content img{display:block;width:100%;height:auto}@media (min-width:860px){.post__content img{max-width:620px}}.button{--button-focus-outline-offset:-10px;--button-focus-outline-width:medium;--focus-outline-color:var(--white);position:relative;padding:0 30px;height:54px;color:var(--button);font-size:18px;font-weight:var(--semibold);border-radius:6px;background:var(--button-bg);transition:all .15s linear,outline 0s linear,outline-offset 0s linear}@media (max-width:499px){.button{height:50px;font-size:17px}}.button.inline{display:inline-flex}.button.normal{--button-focus-outline-offset:-8px;--button-focus-outline-width:3px;padding:0 20px;height:40px;font-size:15px}@media (max-width:500px){.button.normal.inHeader{--button-focus-outline-offset:-6px;--button-focus-outline-width:2px;padding:0 10px;height:28px;font-size:13px;border-radius:5px}}:root{--easeInOutCubic:cubic-bezier(0.645, 0.045, 0.355, 1);--transition-default:all 0.3s var(--easeInOutCubic)}::placeholder{color:var(--placeholder)}blockquote{margin:0 0 36px;padding:30px 45px;color:var(--nira-section-blockquote);font-size:20px;line-height:40px;font-weight:var(--semibold);border-radius:4px;background:var(--nira-section-blockquote-bg);quotes:"“" "”" "‘" "’"}blockquote p{margin-bottom:0!important}.post__meta{--entryMeta:var(--dove);display:grid;grid-template-columns:20px auto;grid-template-rows:auto auto;grid-gap:0 8px;align-items:center;justify-content:start;width:-moz-fit-content;width:fit-content;color:var(--entryMeta);font-size:14px;line-height:20px;text-decoration:none}@media (min-width:35em){.post__meta{grid-template-columns:20px auto auto;grid-template-rows:none;grid-gap:0}}.post-meta__avatar{grid-row:1/-1;display:block;width:20px;height:20px;overflow:hidden;border-radius:50%}.post-meta__avatar img{display:block;width:100%;height:auto}@media (min-width:35em){.post-meta__author{padding:0 4px 0 8px}}.faq__answer{padding:0 20px 20px}.faq__answer p{color:var(--faq-answer)!important;font-family:var(--nira-font-stack)!important;font-size:18px!important;line-height:28px!important;font-weight:var(--regular)!important;margin-bottom:18px!important}.faq__answer p:last-of-type{margin-bottom:0!important}.faq__answer a{color:var(--faq-link);text-decoration:underline}.notification__content{grid-area:content;display:grid;grid-template-columns:1fr;grid-gap:14px;justify-items:center}.site-header{--menu-button:var(--pewter);--menu-button-hover:var(--header-nav-color-hover);display:grid;grid-template-columns:15px 1fr 15px;position:relative;padding:9px 0;width:100%;z-index:2}@media (min-width:500px){.site-header{grid-template-columns:30px 1fr 30px}}@media (min-width:768px){.site-header{padding:24px 0}}@media (min-width:1440px){.site-header{grid-template-columns:1fr 1380px 1fr}}.site-header>*{grid-column:2/-2}.site-header .bin{display:grid;grid-auto-flow:column;grid-template-columns:auto 1fr 28px;justify-content:space-between;align-items:center;gap:18px 6px;height:28px}@media (min-width:500px){.site-header .bin{height:40px}}@media (min-width:768px){.site-header .bin{grid-template-columns:auto 1fr 33px;gap:20px}}@media (min-width:1080px){.site-header .bin{justify-content:space-between;grid-template-columns:unset}}@media (min-width:1200px){.site-header .bin{justify-content:center;position:relative}}.site-header .logo-container{position:relative;display:flex;align-items:baseline;color:var(--logo-color)}@media (min-width:1200px){.site-header .logo-container{position:absolute}}.site-header .logo-container svg{display:block;width:auto;height:22px}@media (min-width:768px){.site-header .logo-container svg{height:25px}}.site-header .menu-open-btn{margin:0 -7px 0 auto;padding:9px 7px;color:var(--menu-button);grid-column-end:-1}@media (min-width:1080px){.site-header .menu-open-btn{display:none}}.site-header .menu-open-btn *{pointer-events:none}.site-header .menu-open-btn .menu-label{position:absolute;clip:rect(1px,1px,1px,1px);padding:0;border:0;height:1px;width:1px;overflow:hidden}.site-header .menu-open-btn .menu-icon{display:block;width:auto;height:9px}@media (min-width:768px){.site-header .menu-open-btn .menu-icon{height:12px}}.logo-block{--logoList-heading:var(--davys);--logoList-heading-mono-white:var(--white);--logoList-after-mono-dark-bg:#25262b;text-align:center}.logo-block.align-left{text-align:left}.logo-block__heading{margin-bottom:15px;color:var(--logoList-heading);font-size:20px;line-height:24px;font-weight:var(--regular)}.type-mono-white .logo-block__heading{color:var(--logoList-heading-mono-white);font-size:16px;line-height:20px}.logo-block__logos{--gapY:15px;--gapX:15px;display:flex;align-items:center;justify-content:center;flex-flow:wrap;margin:calc(-1 * var(--gapY)) calc(-1 * var(--gapX)) 0 calc(-1 * var(--gapX))}.condensed .logo-block__logos{--gapY:20px;--gapX:10px}.align-left .logo-block__logos{justify-content:start}.logo-block__logo{display:flex;margin:var(--gapY) var(--gapX) 0 var(--gapX)}@media (max-width:767px){.logo-block.type-mono-white.align-left{text-align:center}}@media (max-width:767px){.logo-block.type-mono-white.align-left .logo-block__logos{justify-content:center}}.marketing__content{grid-area:content;display:flex;flex-direction:column;align-items:center}.marketing__image{grid-area:image;margin-bottom:50px;text-align:center}.marketing__section .marketing__content{grid-area:content;display:flex;flex-direction:column;align-items:center}.marketing__section .marketing__image{grid-area:image;margin-bottom:50px;text-align:center}.modal-quote{background-position:50% calc(100% - 197.5px);background-size:200% 200%;position:fixed;display:none;grid-template-columns:20px 1fr 20px;margin:0;padding:40px 0 60px;width:100%;max-width:100%;height:100%;max-height:unset;border:unset;background-color:unset}@media (min-width:48em){.modal-quote{grid-template-columns:30px 1fr 30px;padding:0}}@media (min-width:990px){.modal-quote{grid-template-columns:1fr 930px 1fr}}.modal-quote .dialog-close-button{--focus-outline-color:var(--white);position:absolute;top:20px;right:20px;z-index:9}@media (min-width:48em){.modal-quote .dialog-close-button{top:38px;right:38px}}.modal-quote .dialog-close-button [data-css-icon]{--size:23px}.modal-quote .dialog-close-button [data-css-icon]:after,.modal-quote .dialog-close-button [data-css-icon]:before{transition:unset}.modal-quote .bin{grid-column:2/-2;display:grid;align-items:center;justify-self:center;gap:40px;position:relative;z-index:2;margin:auto 0;max-width:500px}@media (min-width:48em){.modal-quote .bin{grid-template-columns:1fr minmax(auto,290px);justify-self:unset;max-width:unset}}@media (min-width:48em){.modal-quote .column-2{padding-top:46px}}.modal-quote .modal-heading{margin-bottom:20px;color:var(--modal-quote-heading);font-size:clamp(1.5rem,1.0676rem + 2.1622vw,2.5rem);line-height:1.2;font-weight:var(--bold);text-align:center;text-transform:unset}@media (min-width:890px){.modal-quote .modal-heading{margin-bottom:30px}}.site-header__menu{position:relative}@media (max-width:1079px){.site-header__menu.secondary-navigation{display:flex;justify-content:flex-end}}@media (min-width:1200px){.site-header__menu.secondary-navigation{position:absolute;right:0}}@media (max-width:1079px){.site-header__menu.drawer{--drawerWP:360px;--drawerWidth:min(85%, var(--drawerWP));--drawerPos:calc(-1 * var(--drawerWP) - 10px);--drawer:var(--raisin);--drawer-bg:var(--white);--drawer-shadow:rgba(0, 0, 0, 0.3) 0 4px 20px 0;--drawer-menu-border:var(--gallery);position:fixed;top:0;right:var(--drawerPos);bottom:0;z-index:10;transform:translateX(100%);padding-top:40px;width:var(--drawerWidth);text-align:left;border-radius:0;background:var(--drawer-bg);box-shadow:var(--drawer-shadow);transition:transform .5s var(--easeInOutCubic),visibility .5s var(--easeInOutCubic);visibility:hidden}.site-header__menu.drawer .menu-items{display:block;height:100%;overflow:scroll}.site-header__menu.drawer .menu-items>.menu-item{display:list-item;font-size:15px}}@media (max-width:1079px){.site-header__menu.drawer .menu-items>.menu-item:not(:first-child){border-top:1px solid var(--drawer-menu-border)}}@media (max-width:1079px){.site-header__menu.drawer .menu-items>.menu-item>a{display:block;padding:0 15px;line-height:40px}}@media (max-width:1079px){.site-header__menu.drawer .menu-items>.menu-item.request-demo-button{padding:20px 15px}.site-header__menu.drawer .menu-items>.menu-item.request-demo-button button{width:100%}}.site-header__menu.drawer .menu-close-btn{--focus-outline-color:currentColor;position:absolute;top:3px;right:0;width:42px;height:40px;font-size:30px;outline-offset:-8px}@media (min-width:1080px){.site-header__menu.drawer .menu-close-btn{display:none}}.site-header__menu.drawer .menu-close-btn *{pointer-events:none}.site-header__menu.drawer .menu-close-btn [data-css-icon]{--size:14px;--faq-icon:var(--black)}.site-header__menu .menu-items{display:grid;grid-auto-flow:column;gap:9px 10px;align-items:center;padding:0;margin:0;list-style:none}.site-header__menu .menu-items>.menu-item{position:relative;display:inline;margin-bottom:0;padding:0;color:var(--header-nav-color);font-size:13px;font-weight:var(--medium);line-height:19px}@media (min-width:500px){.site-header__menu .menu-items>.menu-item{font-size:15px}}@media (min-width:1080px){.site-header__menu .menu-items>.menu-item:not(.request-demo-button):after{content:"";position:absolute;left:0;bottom:-11px;width:100%;height:2px;opacity:1;background-color:var(--header-nav-underline-color);transform:scale(0);transform-origin:center;transition:all .15s linear}}@media (min-width:1080px){.site-header__menu .menu-items>.menu-item:not(.request-demo-button)>a{padding:0 10px}}.site-header__menu .menu-items>.menu-item.menu-item-has-children>a{display:flex;align-items:center;justify-content:space-between}@media (min-width:1080px){.site-header__menu .menu-items>.menu-item.menu-item-has-children>a{display:inline-grid;grid-auto-flow:column;justify-content:unset;gap:0 7px}}.site-header__menu .menu-items>.menu-item.menu-item-has-children>a>svg{--chevron-width:12px;display:block;width:var(--chevron-width);height:auto;color:var(--header-nav-icon-color)}@media (min-width:1080px){.site-header__menu .menu-items>.menu-item.menu-item-has-children>a>svg{--chevron-width:unset}}.site-header__menu .menu-items>li>.sub-menu-wrapper{--sub-menu-spacing:20px;--subMenu-bg:var(--white);--subMenu-inDrawer-bg:hsl(0, 0%, 97%);--subMenu-shadow:rgba(0, 0, 0, 0.3) 0 4px 20px 0;--subMenu-column-heading:var(--black);--subMenu-column-vr:var(--gallery);--subMenu-column-item:var(--davys);--subMenu-column-item-bg-hover:hsl(210, 27%, 96%);display:none}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper{position:absolute;top:100%;left:65%;transform:translateX(-30.6%);z-index:1;padding:var(--sub-menu-spacing)}}@media (min-width:1200px){.site-header__menu .menu-items>li>.sub-menu-wrapper{left:25%;transform:translateX(-39%)}}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu{position:relative;padding-bottom:10px;text-align:left;background:var(--subMenu-inDrawer-bg);overflow:hidden}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu{display:flex;padding-bottom:24px;border-radius:4px 4px 8px 8px;background:var(--subMenu-bg);box-shadow:var(--subMenu-shadow)}}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item{--subMenu-accent-color:var(--blue);position:relative}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item{padding:25px 15px 0;min-width:260px}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:before{content:"";position:absolute;top:0;left:0;right:0;display:block;height:4px;background-color:var(--subMenu-accent-color)}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:not(:last-child):after{content:"";position:absolute;top:25px;right:0;bottom:10px;display:block;width:1px;background-color:var(--subMenu-column-vr)}}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:not(.submenu-tag)>a{display:block;margin:10px 20px;color:var(--subMenu-column-heading);font-size:15px;line-height:19px;font-weight:var(--semibold);border-radius:6px}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:not(.submenu-tag)>a{display:inline-block;margin:0 0 8px 9px}}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item.submenu-tag>a,.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:first-of-type>a,.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:nth-of-type(2)>a{display:grid;justify-content:start;grid-auto-flow:column;align-items:center;gap:0 10px;margin:20px 0 6px;padding:0 20px;color:var(--subMenu-column-heading);font-size:15px;font-weight:var(--semibold);line-height:40px}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item.submenu-tag>a,.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:first-of-type>a,.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item:nth-of-type(2)>a{margin:0 0 10px;padding:5px 15px;font-size:20px;line-height:30px;border-radius:5px}}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item>.sub-menu-wrapper>.sub-menu>.menu-item:not(:last-child){margin-bottom:1px}}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item>.sub-menu-wrapper>.sub-menu>.menu-item a{position:relative;display:block;padding:0 20px;color:var(--subMenu-column-item);font-size:15px;line-height:40px;font-weight:var(--regular)}@media (min-width:1080px){.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item>.sub-menu-wrapper>.sub-menu>.menu-item a{padding:0 35px 0 15px;border-radius:5px}}.site-header__menu .menu-items>li>.sub-menu-wrapper>.sub-menu>.menu-item>.sub-menu-wrapper>.sub-menu>.menu-item a:after{content:"";position:absolute;top:50%;right:13px;transform:translateY(-50%) rotate(-90deg);display:block;width:12px;height:7px;background:url(../images/icons/chevron.svg) no-repeat;background-size:100%;opacity:0}.site-header__menu .menu-items>.menu-item--product>.sub-menu-wrapper>.sub-menu>.menu-item:first-child{--subMenu-accent-color:var(
+    --subMenu-1-accent
+  )}.site-header__menu .menu-items>.menu-item--product>.sub-menu-wrapper>.sub-menu>.menu-item:nth-child(2){--subMenu-accent-color:var(
+    --subMenu-2-accent
+  )}.site-header__menu .menu-items>.menu-item--product>.sub-menu-wrapper>.sub-menu>.menu-item:last-child{--subMenu-accent-color:var(
+    --subMenu-3-accent
+  )}.site-header__menu .menu-items>.menu-item--product>.sub-menu-wrapper>.sub-menu>.menu-item .product-section-icon{--icon-size:24px;display:inline-flex;align-items:center;justify-content:center;padding:6px;width:var(--icon-size);height:var(--icon-size);border-radius:50%;background-color:var(--subMenu-accent-color)}@media (min-width:1080px){.site-header__menu .menu-items>.menu-item--product>.sub-menu-wrapper>.sub-menu>.menu-item .product-section-icon{--icon-size:32px;padding:0}}.site-header__menu .menu-items>.menu-item--product>.sub-menu-wrapper>.sub-menu>.menu-item .product-section-icon svg{display:block;height:auto}.site-header__menu .menu-item.especial,.site-header__menu .menu-item.signin{color:var(--header-especial-color)}.site-header__menu .menu-item.hidden>a{display:none!important}.site-header__menu .menu-item.request-demo-button .nira-shield{display:block;margin-right:7px;width:14px;height:auto}.site-header__menu .menu-item a:not(.button){color:currentColor;text-decoration:none;white-space:nowrap}@media (min-width:1080px){.site-header__menu .menu-item.drawer-only{display:none}}.quote{--quote:var(--white);--quote-svg:var(--blue);--quote-quote:var(--black);--quote-waves-name--text:hsl(46, 100%, 72%);--quote-title:var(--silver);--quote-title-link:var(--silver);--quote-typeAlternate-bg:linear-gradient(
+    135deg,
+    hsl(219, 91%, 65%),
+    hsl(231, 91%, 61%)
+  );--quote-typeAlternate-shadow:hsla(0, 0%, 80%, 0.3) 0 4px 0;--quote-typeBoxed-border:var(--black);--quote-typeBoxed-bg:rgba(255, 255, 255, 0.55);--quote-typeBoxed-shadow:rgba(144, 144, 144, 0.3) 0 4px 0,rgba(124, 124, 124, 0.2) 0 6px 15px 0;--quote-typeMulticolor-svg:var(--white);--quote-typeWaves-bg:hsl(235, 74%, 56%);--quote-typeWaves-shadow:hsla(0, 0%, 80%, 0.3) 0 4px 0;--quote-typePlain-bg:var(--white);--quote-typePlain-callout-bg:#f9e8fb;flex:1;position:relative;display:grid;gap:20px;padding:11px 0 0 25px;color:var(--quote);font-size:16px;line-height:24px;font-weight:var(--regular);text-align:left;break-inside:avoid}.quote__quote{color:var(--quote-quote);font-size:24px;line-height:34px;font-weight:var(--bold)}[class*=type] .quote__quote:before{content:"“"}[class*=type] .quote__quote:after{content:"”"}.type-mono-white .quote__quote{--quote-quote:var(--white);font-size:23px;line-height:34px;font-weight:var(--bold)}.quote__bottom{display:flex;align-items:center;justify-content:start}@media (max-width:767px){.type-mono-white .quote__bottom{justify-content:center}}.quote__avatar{margin-right:10px;border-radius:50%}.type-mono-white .quote__avatar{--size:50px;width:var(--size);height:var(--size)}.type-mono-white .quote__nameTitle>*{display:inline-block}.type-mono-white .quote__name--text{font-weight:var(--semibold)}@media (min-width:500px){.quote__title{white-space:nowrap;word-wrap:break-word}}.type-mono-white .quote__title{color:var(--quote-title)}.quote__title a{--focus-outline-color:currentColor;color:var(--quote-title-link);font-weight:var(--medium);text-decoration:underline}.type-mono-white .quote__title a{--focus-outline-color:var(--white)}.quote img{font-size:10px;line-height:11px}.quote.type-mono-white{--quote:var(--white);display:grid;gap:10px;margin-bottom:50px;padding:0;font-size:16px;line-height:24px;text-align:center;-webkit-column-break-inside:avoid;page-break-inside:avoid;break-inside:avoid-column;word-break:break-word}@media (min-width:768px){.quote.type-mono-white{text-align:left}}.request-demo__form .errorBox .helper-text{display:none;--focus-outline-color:currentColor;color:var(--requestDemo-errorBox-link);font-size:12px;font-weight:700;letter-spacing:.35px;text-decoration:underline}.search-form{--searchBar:hsl(0, 0%, 18%);--searchBar-placeholder:hsl(0, 0%, 62%);--searchBar-bg:#fff;--searchBar-submit-bg-focus:var(--blue);--searchBar-submit-icon:var(--white)}.search-form .fieldgroup{display:flex;padding:0;height:40px;border-radius:4px;background:var(--searchBar-bg);overflow:hidden}.search-form .search-input{padding:0 15px;height:auto;color:var(--searchBar);font-size:14px;border:0;border-radius:0;background:0 0}.search-form .search-submit{padding:0 15px}.search-form .search-submit svg{display:block;width:28px;height:auto}.bin--blog{display:grid;grid-template-columns:30px 1fr 30px;margin:0 auto;padding-top:30px;width:100%;background-color:var(--base2)}@media (min-width:500px){.bin--blog{grid-template-columns:50px 1fr 50px}}@media (min-width:1024px){.bin--blog{grid-template-columns:100px 1fr 100px}}@media (min-width:1160px){.bin--blog{grid-template-columns:1fr 960px 1fr}}.bin--blog>*{grid-column:2/-2}.blog-logo-extra{position:relative;bottom:4px;margin-left:10px;color:var(--blog-logo-extra);font-size:15px;line-height:11px;font-weight:var(--medium)}.blog-two-col{display:grid;grid-gap:20px;padding:0 0 60px}@media (min-width:860px){.blog-two-col{grid-template-columns:minmax(440px,620px) 300px;padding:0 0 80px}}@media (min-width:1000px){.blog-two-col{grid-gap:0 40px}}.blog-sidebar{display:grid;align-content:start;grid-gap:30px}.blog-sidebar__heading{margin-bottom:10px;color:var(--blog-sidebar-heading);font-size:16px;line-height:20px;font-weight:var(--semibold)}.blog-sidebar__list{margin:0;padding:0}.blog-sidebar__item{margin-bottom:5px;font-size:15px;line-height:28px}@media (min-width:860px){.case-studies-section .bin .case-studies-section__text{grid-area:text;justify-items:start;gap:20px 0}}@media (min-width:860px){.case-studies-section .bin .case-studies-section__quote{grid-area:quote;max-width:unset}}.post .bin{display:grid;grid-gap:20px}.post>*{grid-column:2/-2;min-width:0}.post__heading{display:grid;grid-gap:10px 0}.post__thumbnail{grid-column:1/-1}.post__thumbnail img{display:block;width:100%;height:auto}@media (min-width:860px){.post__thumbnail img{max-width:620px}}</style>
+    <!-- Google Tag Manager -->
+<script type="text/plain" data-consent="Analytics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MTLT9SZ');</script>
+<!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="chrome-webstore-item" href="https://chrome.google.com/webstore/detail/nijomgklgpljmalacmkjdhfhlggpfopc">
+    <link rel="icon" type="image/svg+xml" href="https://nira.com/wp-content/themes/nira/assets/favicon.svg">
+    <link rel="alternate icon" href="https://nira.com/wp-content/themes/nira/assets/favicon.ico">
+    <link rel="mask-icon" href="https://nira.com/wp-content/themes/nira/assets/safari-pinned-tab.svg">
+    <script>(function(html){html.className = html.className.replace(/\bno-js\b/,'js')})(document.documentElement);</script>
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>How Google Moved Beyond Search to Reinvent Productivity with G Suite</title>
+	<meta name="description" content="What became the world’s leading productivity suite began accidentally with an internal product at Google. That product was Gmail, and it changed everything." />
+	<link rel="canonical" href="https://nira.com/g-suite-history/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="How Google Moved Beyond Search to Reinvent Productivity with G Suite" />
+	<meta property="og:description" content="What became the world’s leading productivity suite began accidentally with an internal product at Google. That product was Gmail, and it changed everything." />
+	<meta property="og:url" content="https://nira.com/g-suite-history/" />
+	<meta property="og:site_name" content="Nira" />
+	<meta property="article:published_time" content="2019-03-03T21:23:44+00:00" />
+	<meta property="article:modified_time" content="2020-03-13T01:00:58+00:00" />
+	<meta property="og:image" content="https://nira.com/wp-content/uploads/2019/03/G_Suite_History.png" />
+	<meta property="og:image:width" content="2024" />
+	<meta property="og:image:height" content="1012" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="Hiten Shah" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="How Google Moved Beyond Search to Reinvent Productivity with G Suite" />
+	<meta name="twitter:description" content="What became the world’s leading productivity suite began accidentally with an internal product at Google. That product was Gmail, and it changed everything." />
+	<meta name="twitter:image" content="https://nira.com/wp-content/uploads/2019/03/G_Suite_History.png" />
+	<meta name="twitter:creator" content="@hnshah" />
+	<meta name="twitter:site" content="@niradotcom" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Hiten Shah" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="34 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/nira.com\/g-suite-history\/#article","isPartOf":{"@id":"https:\/\/nira.com\/g-suite-history\/"},"author":{"name":"Hiten Shah","@id":"https:\/\/nira.com\/#\/schema\/person\/8c0c0dfa9eef4ed684cd5d8871578913"},"headline":"How Google Moved Beyond Search to Reinvent Productivity with G Suite","datePublished":"2019-03-03T21:23:44+00:00","dateModified":"2020-03-13T01:00:58+00:00","mainEntityOfPage":{"@id":"https:\/\/nira.com\/g-suite-history\/"},"wordCount":6919,"publisher":{"@id":"https:\/\/nira.com\/#organization"},"image":{"@id":"https:\/\/nira.com\/g-suite-history\/#primaryimage"},"thumbnailUrl":"https:\/\/nira.com\/wp-content\/uploads\/2019\/03\/G_Suite_History.png","articleSection":["G Suite"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https:\/\/nira.com\/g-suite-history\/","url":"https:\/\/nira.com\/g-suite-history\/","name":"How Google Moved Beyond Search to Reinvent Productivity with G Suite","isPartOf":{"@id":"https:\/\/nira.com\/#website"},"primaryImageOfPage":{"@id":"https:\/\/nira.com\/g-suite-history\/#primaryimage"},"image":{"@id":"https:\/\/nira.com\/g-suite-history\/#primaryimage"},"thumbnailUrl":"https:\/\/nira.com\/wp-content\/uploads\/2019\/03\/G_Suite_History.png","datePublished":"2019-03-03T21:23:44+00:00","dateModified":"2020-03-13T01:00:58+00:00","description":"What became the world’s leading productivity suite began accidentally with an internal product at Google. That product was Gmail, and it changed everything.","breadcrumb":{"@id":"https:\/\/nira.com\/g-suite-history\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/nira.com\/g-suite-history\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/nira.com\/g-suite-history\/#primaryimage","url":"https:\/\/nira.com\/wp-content\/uploads\/2019\/03\/G_Suite_History.png","contentUrl":"https:\/\/nira.com\/wp-content\/uploads\/2019\/03\/G_Suite_History.png","width":2024,"height":1012,"caption":"G Suite History"},{"@type":"BreadcrumbList","@id":"https:\/\/nira.com\/g-suite-history\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/nira.com\/"},{"@type":"ListItem","position":2,"name":"How Google Moved Beyond Search to Reinvent Productivity with G Suite"}]},{"@type":"WebSite","@id":"https:\/\/nira.com\/#website","url":"https:\/\/nira.com\/","name":"Nira","description":"Protect company documents from unauthorized access","publisher":{"@id":"https:\/\/nira.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/nira.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/nira.com\/#organization","name":"Nira","url":"https:\/\/nira.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/nira.com\/#\/schema\/logo\/image\/","url":"https:\/\/nira.com\/wp-content\/uploads\/2021\/05\/Nira-banner-facebook-640x360-1.png","contentUrl":"https:\/\/nira.com\/wp-content\/uploads\/2021\/05\/Nira-banner-facebook-640x360-1.png","width":640,"height":360,"caption":"Nira"},"image":{"@id":"https:\/\/nira.com\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/x.com\/niradotcom"]},{"@type":"Person","@id":"https:\/\/nira.com\/#\/schema\/person\/8c0c0dfa9eef4ed684cd5d8871578913","name":"Hiten Shah","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/secure.gravatar.com\/avatar\/02b323373ceddb554b73dda94cf2ad1a3d28a1c7f0616f76a44747806e5de0ed?s=96&d=mm&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/02b323373ceddb554b73dda94cf2ad1a3d28a1c7f0616f76a44747806e5de0ed?s=96&d=mm&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/02b323373ceddb554b73dda94cf2ad1a3d28a1c7f0616f76a44747806e5de0ed?s=96&d=mm&r=g","caption":"Hiten Shah"},"description":"Co-founder of Nira","sameAs":["https:\/\/nira.com","https:\/\/x.com\/hnshah"],"url":"https:\/\/nira.com\/author\/hiten\/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel='dns-prefetch' href='//ce-user-scripts-production.s3.amazonaws.com' />
+<link rel='dns-prefetch' href='//js.hs-scripts.com' />
+<link rel="alternate" type="application/rss+xml" title="Nira &raquo; Feed" href="https://nira.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Nira &raquo; Comments Feed" href="https://nira.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://nira.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://nira.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<link rel='stylesheet' id='paoc-pro-public-style-css' href='https://nira.com/wp-content/plugins/popup-anything-on-click-pro/assets/css/paoc-public.min.css?ver=1.3.2' media='all' />
+<link rel='stylesheet' id='subscribe-forms-css-css' href='https://nira.com/wp-content/plugins/easy-social-share-buttons3/assets/modules/subscribe-forms.min.css?ver=9.7.1' media='all' />
+<link rel='stylesheet' id='click2tweet-css-css' href='https://nira.com/wp-content/plugins/easy-social-share-buttons3/assets/modules/click-to-tweet.min.css?ver=9.7.1' media='all' />
+<link rel='stylesheet' id='easy-social-share-buttons-css' href='https://nira.com/wp-content/plugins/easy-social-share-buttons3/assets/css/easy-social-share-buttons.min.css?ver=9.7.1' media='all' />
+<style id="easy-social-share-buttons-inline-css">
+.essb_displayed_sidebar{left:50px!important;}.essb_displayed_sidebar_right{right:50px!important;}
+/*# sourceURL=easy-social-share-buttons-inline-css */
+</style>
+<script id="jquery-js" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script async data-wp-strategy="async" id="ga-debug-js" src="https://ce-user-scripts-production.s3.amazonaws.com/ga-debug/app.js?ver=1.0"></script>
+<script async data-wp-strategy="async" id="tiktok-js" src="https://nira.com/wp-content/themes/nira/src/js/tiktok.js?ver=1.0"></script>
+<script async data-wp-strategy="async" id="isogram-js" src="https://nira.com/wp-content/themes/nira/src/js/isogram.js?ver=1.0"></script>
+<script async data-wp-strategy="async" id="adRoll-js" src="https://nira.com/wp-content/themes/nira/src/js/adRoll.js?ver=1.0"></script>
+<link rel="https://api.w.org/" href="https://nira.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://nira.com/wp-json/wp/v2/posts/253" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://nira.com/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://nira.com/?p=253' />
+<style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>  <style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-253 single-format-standard wp-theme-nira layout--standard group-blog has-sidebar colors-light post-g-suite-history essb-9.7.1">
+<style>
+  :root {
+    --subMenu-1-accent: #4291e3;
+    --subMenu-2-accent: #f3ab3c;
+    --subMenu-3-accent: #a673ea;
+    --header-nav-color: var(--dove);--header-nav-color-hover:var(--night);--header-nav-underline-color: var(--blue);--header-especial-color: var(--night);--logo-color: var(--midnight);--skip-link-bg: var(--white);--header-nav-icon-color: var(--icon);  }
+</style>
+<a href="#content" class="skip-link ">
+  <span class="skip-link__text">Skip to content</span>
+</a>
+<header class="site-header">
+  <div class="bin">
+          <a class='logo-container' href='/blog'>
+        <svg class="nira-logo" width="79" height="25" viewBox="0 0 79 25" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nira logo"><g fill="none" fill-rule="evenodd"><path d="M35.373 24.725c.524 0 1.032-.034 1.522-.103.49-.069.85-.138 1.078-.207V13.652c0-2.017-.696-3.594-2.087-4.728-1.391-1.135-3.375-1.703-5.952-1.703-1.437 0-2.743.172-3.917.516-1.175.344-2.15.791-2.925 1.341a4.161 4.161 0 0 0-1.077 1.066c-.263.39-.394.895-.394 1.513v10.317c0 .573.074 1.037.223 1.393.148.355.359.636.632.842.274.206.61.344 1.01.413.399.069.849.103 1.35.103.525 0 1.033-.034 1.523-.103.49-.069.85-.138 1.078-.207V12.483c.319-.23.7-.401 1.145-.516a5.392 5.392 0 0 1 1.352-.172c.684 0 1.225.166 1.625.499.399.332.598.854.598 1.564v8.116c0 .573.074 1.037.223 1.393.148.355.359.636.632.842.274.206.61.344 1.01.413.399.069.849.103 1.35.103ZM44.229 6.19c.958 0 1.727-.298 2.309-.894.581-.596.872-1.33.872-2.201s-.29-1.605-.872-2.2C45.956.297 45.187 0 44.228 0c-.957 0-1.727.298-2.308.894-.582.596-.873 1.33-.873 2.2 0 .872.291 1.606.873 2.202.581.596 1.35.894 2.309.894Zm.308 18.535c.501 0 .997-.04 1.488-.12.49-.08.86-.144 1.111-.19V10.42c0-.574-.074-1.038-.222-1.393a1.984 1.984 0 0 0-.633-.843 2.295 2.295 0 0 0-1.009-.412c-.399-.07-.85-.103-1.351-.103-.502 0-.998.04-1.488.12-.49.08-.861.143-1.112.189v13.996c0 .573.074 1.037.222 1.393.149.355.36.636.633.842.274.206.61.344 1.01.413.399.069.849.103 1.35.103Zm9.13 0c.524 0 1.031-.034 1.522-.103.49-.069.85-.138 1.077-.207V12.69a5.925 5.925 0 0 1 1.078-.36c.422-.104.872-.202 1.35-.293a16.163 16.163 0 0 1 2.942-.275c.138-.253.252-.533.343-.843.091-.31.137-.625.137-.946 0-.962-.32-1.656-.958-2.08-.639-.424-1.505-.636-2.6-.636-.661 0-1.323.051-1.984.155-.661.103-1.3.246-1.916.43-.615.183-1.191.395-1.727.636a6.04 6.04 0 0 0-1.351.808 3.187 3.187 0 0 0-.838 1.014c-.194.378-.291.831-.291 1.358v10.317c0 .573.074 1.037.222 1.393.148.355.36.636.633.842.274.206.61.344 1.01.413.398.069.849.103 1.35.103ZM71.063 25c2.69 0 4.777-.447 6.26-1.341.456-.275.85-.602 1.18-.98.33-.378.496-.866.496-1.462v-7.703c0-1.077-.194-2.011-.582-2.802a5.191 5.191 0 0 0-1.659-1.96c-.718-.516-1.585-.9-2.6-1.152-1.014-.252-2.137-.379-3.369-.379-.798 0-1.648.058-2.548.172-.901.115-1.682.298-2.344.55-.593.253-1.032.557-1.317.912-.285.355-.427.83-.427 1.427 0 .458.102.9.308 1.324.205.424.456.74.752.946a13.4 13.4 0 0 1 2.224-.688 11.576 11.576 0 0 1 2.531-.275c1.095 0 1.933.143 2.514.43.582.286.873.762.873 1.427v.24l-4.482.482c-1.96.206-3.409.733-4.344 1.582-.935.848-1.402 2.063-1.402 3.645 0 .94.188 1.765.564 2.476.376.71.912 1.295 1.608 1.753.695.459 1.528.803 2.497 1.032.97.23 2.058.344 3.267.344Zm0-4.264c-.844 0-1.443-.143-1.796-.43a1.371 1.371 0 0 1-.53-1.118c0-.458.205-.802.615-1.031.41-.23.935-.367 1.574-.413l2.463-.206v2.75c-.228.138-.576.247-1.043.328-.468.08-.896.12-1.283.12Z" fill="currentColor" fill-rule="nonzero"/><path d="M15.137 9.184c.28 3.147-.282 6.155-1.688 9.024-1.272 2.597-3.326 4.696-6.16 6.301-.14.08-.283.16-.428.237V6.257c3.04.094 5.799 1.07 8.276 2.927ZM5.82 6.26v18.45c-.507-.276-.992-.57-1.455-.878V6.38A14.99 14.99 0 0 1 5.82 6.26Zm-2.91.392v16.093A15.5 15.5 0 0 1 2.079 22V6.88c.274-.084.552-.16.832-.228Zm-2.495.859v12.57A13.27 13.27 0 0 1 0 19.467V7.707c.138-.068.277-.133.416-.196Z" fill="#4291E3"/></g></svg>        <span class='blog-logo-extra'>Blog</span>
+      </a>
+    <nav id="menu" class="site-header__menu main-navigation drawer " aria-label="Explore Nira">
+            <ul class="menu-items"> <li id="menu-item-10746" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-10746"><a href="https://nira.com/product/admin-platform/data-access-control/">Data Access Control</a></li>
+<li id="menu-item-9141" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9141"><a href="https://nira.com/why-nira/">What is Nira?</a></li>
+<li id="menu-item-9221" class="has-dropdown menu-item--product menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-has-children menu-item-9221"><a href="https://nira.com/product/admin-platform/">Product<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 18 10"><path fill="currentColor" d="M196.90179,34.2812455 C197.609402,34.8877704 198.674721,34.8058228 199.281246,34.0982104 C199.88777,33.3905981 199.805823,32.3252794 199.09821,31.7187545 L192.09821,25.7187545 C191.466259,25.1770818 190.533741,25.1770818 189.90179,25.7187545 L182.90179,31.7187545 C182.194177,32.3252794 182.11223,33.3905981 182.718754,34.0982104 C183.325279,34.8058228 184.390598,34.8877704 185.09821,34.2812455 L191,29.2225688 L196.90179,34.2812455 Z" transform="matrix(1 0 0 -1 -182 35)"/></svg></a><div class="sub-menu-wrapper">
+<ul class="sub-menu">
+	<li id="menu-item-9226" class="submenu-tag menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-has-children menu-item-9226"><a href="https://nira.com/product/admin-platform/"><span class="product-section-icon product-admin"><svg width="18" height="15" viewBox="0 0 18 15" xmlns="http://www.w3.org/2000/svg"><path d="M7.28 6.767c-1.001 0-1.82-.316-2.457-.947-.637-.632-.956-1.444-.956-2.437 0-.992.319-1.804.956-2.436C5.46.316 6.279 0 7.28 0c1 0 1.82.316 2.456.947.637.632.956 1.444.956 2.436 0 .993-.319 1.805-.956 2.437-.636.631-1.455.947-2.456.947Zm-6.598 7.24a.666.666 0 0 1-.489-.191A.654.654 0 0 1 0 13.33v-1.444c0-.526.133-1 .398-1.42.266-.422.648-.745 1.149-.97 1.092-.482 2.104-.828 3.037-1.038.933-.21 1.831-.316 2.696-.316h.523c-.091.21-.16.417-.205.62a6.593 6.593 0 0 0-.114.733H7.28c-.88 0-1.74.094-2.582.282-.842.188-1.71.5-2.605.936a1.23 1.23 0 0 0-.546.508c-.121.218-.182.44-.182.665v.767h6.12c.075.27.166.515.272.733.107.218.235.425.387.62H.682ZM7.28 5.415c.591 0 1.08-.192 1.467-.576.387-.383.58-.868.58-1.455 0-.586-.193-1.071-.58-1.454-.387-.384-.876-.576-1.467-.576-.592 0-1.08.192-1.468.576-.386.383-.58.868-.58 1.454 0 .587.194 1.072.58 1.455.387.384.876.576 1.468.576Zm6.688 6.857c.5 0 .929-.177 1.285-.53a1.73 1.73 0 0 0 .535-1.275 1.73 1.73 0 0 0-.535-1.274 1.76 1.76 0 0 0-1.285-.53c-.5 0-.93.176-1.286.53a1.73 1.73 0 0 0-.534 1.274c0 .496.178.921.534 1.275.357.353.785.53 1.286.53Zm-.842 1.24a4.055 4.055 0 0 1-.785-.327 2.89 2.89 0 0 1-.67-.485l-1.002.226a.298.298 0 0 1-.227 0 .274.274 0 0 1-.16-.158l-.295-.519c-.046-.06-.06-.128-.046-.203a.392.392 0 0 1 .114-.203l.864-.812a2.714 2.714 0 0 1-.045-.564c0-.24.015-.428.045-.564l-.864-.812a.392.392 0 0 1-.114-.203.243.243 0 0 1 .046-.203l.295-.519a.274.274 0 0 1 .16-.157.298.298 0 0 1 .227 0l1.001.225a2.89 2.89 0 0 1 .671-.485c.266-.143.527-.252.785-.327l.182-1.195a.35.35 0 0 1 .114-.215.335.335 0 0 1 .227-.079h.637c.091 0 .167.027.228.08a.35.35 0 0 1 .113.214l.182 1.195c.258.075.52.184.785.327.266.143.49.305.671.485l1.001-.225a.298.298 0 0 1 .228 0c.076.03.129.082.16.157l.295.52c.045.06.06.127.045.202a.392.392 0 0 1-.113.203l-.865.812c.03.136.046.324.046.564 0 .24-.016.429-.046.564l.865.812c.06.06.098.128.113.203a.243.243 0 0 1-.045.203l-.296.519a.274.274 0 0 1-.16.158.298.298 0 0 1-.227 0l-1-.226a2.89 2.89 0 0 1-.672.485 4.055 4.055 0 0 1-.785.327l-.182 1.196a.35.35 0 0 1-.113.214.335.335 0 0 1-.228.079h-.637a.335.335 0 0 1-.227-.079.35.35 0 0 1-.114-.214l-.182-1.196Z" fill="#FFF" fill-rule="nonzero"/></svg></span>Nira Admin</a><div class="sub-menu-wrapper">
+	<ul class="sub-menu">
+		<li id="menu-item-9918" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9918"><a href="https://nira.com/product/admin-platform/bulk-permission-management/">Bulk Permission Management</a></li>
+		<li id="menu-item-9225" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9225"><a href="https://nira.com/product/admin-platform/vendor-access-management/">Vendor Access Management</a></li>
+		<li id="menu-item-9894" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9894"><a href="https://nira.com/product/admin-platform/employee-offboarding/">Employee Offboarding</a></li>
+	</ul>
+</div></li>
+	<li id="menu-item-9914" class="submenu-tag menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-has-children menu-item-9914"><a href="https://nira.com/product/monitoring-platform/"><span class="product-section-icon product-capabilities"><svg width="17" height="16" viewBox="0 0 17 16" xmlns="http://www.w3.org/2000/svg"><path d="m11.731 5.201-.96-.947a.494.494 0 0 0-.388-.15.58.58 0 0 0-.387.173.52.52 0 0 0-.165.383.52.52 0 0 0 .165.382l1.165 1.15c.161.154.35.232.568.234a.772.772 0 0 0 .567-.235l2.495-2.479a.52.52 0 0 0 .165-.382.52.52 0 0 0-.165-.382.55.55 0 0 0-.384-.16.52.52 0 0 0-.385.16L11.732 5.2ZM.806 16a.783.783 0 0 1-.574-.23A.769.769 0 0 1 0 15.2c0-.225.077-.413.232-.564a.79.79 0 0 1 .574-.226h9.932c.228 0 .419.077.574.23a.769.769 0 0 1 .232.569.755.755 0 0 1-.232.564.79.79 0 0 1-.574.226H.806ZM12.39 9.08c-1.278 0-2.364-.441-3.257-1.325-.894-.883-1.341-1.954-1.341-3.215 0-1.26.448-2.331 1.343-3.215C10.032.442 11.118 0 12.396 0c1.278 0 2.365.443 3.26 1.328C16.552 2.213 17 3.285 17 4.545s-.449 2.331-1.346 3.213c-.898.881-1.985 1.322-3.263 1.322ZM.806 7.903a.783.783 0 0 1-.574-.23A.769.769 0 0 1 0 7.104c0-.225.077-.413.232-.564a.79.79 0 0 1 .574-.226H6.15c.087.29.192.568.313.83.12.262.256.515.404.759H.806Zm0 4.048a.783.783 0 0 1-.574-.23.769.769 0 0 1-.232-.568c0-.226.077-.414.232-.564a.79.79 0 0 1 .574-.227h8.99c.259.144.537.26.834.347.296.088.601.147.914.178v.292a.73.73 0 0 1-.232.552.8.8 0 0 1-.574.22H.806Z" fill="#FFF" fill-rule="nonzero"/></svg></span>Nira Monitoring</a><div class="sub-menu-wrapper">
+	<ul class="sub-menu">
+		<li id="menu-item-9917" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9917"><a href="https://nira.com/product/monitoring-platform/alerts/">Actionable Alerting</a></li>
+		<li id="menu-item-10747" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-10747"><a href="https://nira.com/product/monitoring-platform/permissions-audit-reports/">Permissions Audit Reports</a></li>
+		<li id="menu-item-9895" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9895"><a href="https://nira.com/product/monitoring-platform/security-investigations/">Security Investigations</a></li>
+		<li id="menu-item-9915" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9915"><a href="https://nira.com/product/monitoring-platform/admin-history/">Admin History</a></li>
+	</ul>
+</div></li>
+	<li id="menu-item-9893" class="submenu-tag menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-has-children menu-item-9893"><a href="https://nira.com/product/security-platform/"><span class="product-section-icon product-secure"><svg width="16" height="20" viewBox="0 0 16 20" xmlns="http://www.w3.org/2000/svg"><path d="M6.991 11.136 5.071 9.19a.756.756 0 0 0-.56-.23.767.767 0 0 0-.567.236.774.774 0 0 0-.226.562c0 .22.075.41.226.573l2.382 2.438a.806.806 0 0 0 1.183 0L12.02 8.2a.766.766 0 0 0 .233-.558.707.707 0 0 0-.22-.533.725.725 0 0 0-.553-.199.76.76 0 0 0-.537.223l-3.95 4.003ZM7.997 20a1.26 1.26 0 0 1-.53-.111c-2.293-.78-4.111-2.193-5.453-4.242C.67 13.597 0 11.363 0 8.944V4.117c0-.363.1-.69.3-.983.198-.293.46-.503.786-.63L7.41.111c.2-.074.395-.111.586-.111.191 0 .386.037.586.111l6.325 2.393c.325.127.589.337.79.63.201.293.302.62.302.983v4.827c0 2.42-.672 4.654-2.016 6.703-1.345 2.049-3.163 3.463-5.456 4.242a1.258 1.258 0 0 1-.53.111Zm0-1.657c1.861-.649 3.38-1.839 4.559-3.569 1.178-1.73 1.767-3.672 1.767-5.826V4.117L7.997 1.699 1.671 4.12v4.827c0 2.155.59 4.098 1.767 5.828 1.178 1.73 2.698 2.92 4.56 3.57Z" fill="#FFF" fill-rule="nonzero"/></svg></span>Nira Security</a><div class="sub-menu-wrapper">
+	<ul class="sub-menu">
+		<li id="menu-item-10749" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-10749"><a href="https://nira.com/product/security-platform/active-risk-remediation/">Active Risk Remediation</a></li>
+		<li id="menu-item-9896" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-9896"><a href="https://nira.com/product/security-platform/security-policy-automation/">Security Policy Automation</a></li>
+		<li id="menu-item-10748" class="menu-item menu-item-type-post_type menu-item-object-nira_product menu-item-10748"><a href="https://nira.com/product/security-platform/account-activity-logs/">Account Activity Logs</a></li>
+	</ul>
+</div></li>
+</ul>
+</div></li>
+<li id="menu-item-9454" class="menu-item menu-item-type-post_type_archive menu-item-object-nira_case_studies menu-item-9454 "><a href="https://nira.com/case-studies/">Customers</a></li>
+<li id="menu-item-9142" class="has-dropdown menu-item menu-item-type-post_type_archive menu-item-object-nira_use_cases menu-item-has-children menu-item-9142 "><a href="https://nira.com/use-cases/">Use Cases<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 18 10"><path fill="currentColor" d="M196.90179,34.2812455 C197.609402,34.8877704 198.674721,34.8058228 199.281246,34.0982104 C199.88777,33.3905981 199.805823,32.3252794 199.09821,31.7187545 L192.09821,25.7187545 C191.466259,25.1770818 190.533741,25.1770818 189.90179,25.7187545 L182.90179,31.7187545 C182.194177,32.3252794 182.11223,33.3905981 182.718754,34.0982104 C183.325279,34.8058228 184.390598,34.8877704 185.09821,34.2812455 L191,29.2225688 L196.90179,34.2812455 Z" transform="matrix(1 0 0 -1 -182 35)"/></svg></a><div class="sub-menu-wrapper">
+<ul class="sub-menu">
+	<li id="menu-item-10484" class="hidden menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10484"><a>_</a><div class="sub-menu-wrapper">
+	<ul class="sub-menu">
+		<li id="menu-item-10485" class="menu-item menu-item-type-post_type menu-item-object-nira_use_cases menu-item-10485"><a href="https://nira.com/use-cases/mitigate-access-risk-on-shared-drives-and-folders/">Manage shared drives</a></li>
+		<li id="menu-item-10486" class="menu-item menu-item-type-post_type menu-item-object-nira_use_cases menu-item-10486"><a href="https://nira.com/use-cases/perform-thorough-yet-fast-access-audits/">Audit document permissions</a></li>
+		<li id="menu-item-10487" class="menu-item menu-item-type-post_type menu-item-object-nira_use_cases menu-item-10487"><a href="https://nira.com/use-cases/manage-external-access-to-company-documents/">Monitor external access</a></li>
+		<li id="menu-item-10488" class="menu-item menu-item-type-post_type menu-item-object-nira_use_cases menu-item-10488"><a href="https://nira.com/use-cases/manage-bulk-offboarding/">Offboard employees in bulk</a></li>
+		<li id="menu-item-10489" class="menu-item menu-item-type-post_type_archive menu-item-object-nira_use_cases menu-item-10489 "><a href="https://nira.com/use-cases/">All Use Cases</a></li>
+	</ul>
+</div></li>
+</ul>
+</div></li>
+<li id="menu-item-10483" class="has-dropdown menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-has-children menu-item-10483"><a href="https://nira.com/blog/">Resources<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 18 10"><path fill="currentColor" d="M196.90179,34.2812455 C197.609402,34.8877704 198.674721,34.8058228 199.281246,34.0982104 C199.88777,33.3905981 199.805823,32.3252794 199.09821,31.7187545 L192.09821,25.7187545 C191.466259,25.1770818 190.533741,25.1770818 189.90179,25.7187545 L182.90179,31.7187545 C182.194177,32.3252794 182.11223,33.3905981 182.718754,34.0982104 C183.325279,34.8058228 184.390598,34.8877704 185.09821,34.2812455 L191,29.2225688 L196.90179,34.2812455 Z" transform="matrix(1 0 0 -1 -182 35)"/></svg></a><div class="sub-menu-wrapper">
+<ul class="sub-menu">
+	<li id="menu-item-10490" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10490"><a>Learn</a><div class="sub-menu-wrapper">
+	<ul class="sub-menu">
+		<li id="menu-item-10491" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-10491"><a href="https://nira.com/blog/">Blog</a></li>
+		<li id="menu-item-10492" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10492"><a href="https://nira.com/newsletter/">Newsletter</a></li>
+		<li id="menu-item-10494" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10494"><a href="https://nira.com/best-practices-for-document-security-in-google-workspace/">Google Drive Security Guide</a></li>
+		<li id="menu-item-10518" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10518"><a href="https://nira.com/google-vault-guide/">Google Vault Guide</a></li>
+	</ul>
+</div></li>
+	<li id="menu-item-10495" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10495"><a>Company</a><div class="sub-menu-wrapper">
+	<ul class="sub-menu">
+		<li id="menu-item-10498" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10498"><a href="https://nira.com/security/">Security</a></li>
+		<li id="menu-item-10496" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10496"><a href="https://nira.com/privacy/">Privacy Policy</a></li>
+		<li id="menu-item-10500" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10500"><a href="https://nira.com/about/">About Us</a></li>
+	</ul>
+</div></li>
+</ul>
+</div></li>
+<li id="menu-item-10508" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10508"><a href="https://nira.com/tour/">Tour</a></li>
+ <li class="menu-item especial signin drawer-only"><a target="_blank" rel="noopener" href="https://app.nira.com/login" data-sb-login="1" data-sb-once="1" data-sb-prop="[Marketing] Auth Method=Google">Sign In</a></li>
+            <li class="menu-item request-demo-button drawer-only"><button class="button normal inline">See a Demo</button></li></ul>
+            <button class="menu-close-btn" aria-label="Close menu"><i data-css-icon="cross"></i></button>
+          </nav>        <nav class="site-header__menu secondary-navigation " aria-label="Sign in or request a demo">
+          <ul class="menu-items">
+            <li class="menu-item signin"><a target="_blank" rel="noopener" href="https://app.nira.com/login" data-sb-login="1" data-sb-once="1" data-sb-prop="[Marketing] Auth Method=Google">Sign In</a></li>
+            <li class="menu-item request-demo-button">
+              <button class="button normal inHeader  inline" aria-haspopup="dialog">
+                <svg class="nira-shield" width="16" height="19" viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg"><path d="M15.137 2.927c.28 3.147-.282 6.155-1.688 9.024-1.272 2.596-3.326 4.695-6.16 6.3-.14.08-.283.16-.428.238V0c3.04.094 5.799 1.07 8.276 2.927ZM5.82.002v18.451c-.507-.277-.992-.57-1.455-.879V.124A14.99 14.99 0 0 1 5.82.002Zm-2.91.393v16.093a15.5 15.5 0 0 1-.832-.747V.623c.274-.085.552-.16.832-.228Zm-2.495.858v12.57A13.27 13.27 0 0 1 0 13.21V1.45c.138-.068.277-.134.416-.197Z" fill="currentColor" fill-rule="evenodd"/></svg>                See a Demo
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <button class="menu-open-btn" aria-controls="menu" aria-labelledby="menu-label" aria-expanded="false">
+          <span id="menu-label" class="menu-label">Menu</span>
+          <svg class="menu-icon" width="14" height="9" viewBox="0 0 14 9" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" fill-rule="nonzero"><path d="M13 0a1 1 0 0 1 0 2H1a1 1 0 1 1 0-2h12ZM13 7a1 1 0 0 1 0 2H1a1 1 0 1 1 0-2h12Z"/></g></svg>
+        </button>
+        </div>
+</header><main class="bin--blog">
+
+<section id="content" class="blog-two-col" tabindex="-1">
+	
+
+<article id="post-253" class="post-253 post type-post status-publish format-standard has-post-thumbnail hentry category-g-suite">
+	<div class="bin">
+		<header class="post__heading">
+			<h1 class="blog-title">How Google Moved Beyond Search to Reinvent Productivity with G Suite</h1><a class="post__meta" href="https://twitter.com/hnshah" rel="noreferrer" target="_blank"><span class="post-meta__avatar"><img alt='Hiten Shah' title='Hiten Shah' src='https://secure.gravatar.com/avatar/02b323373ceddb554b73dda94cf2ad1a3d28a1c7f0616f76a44747806e5de0ed?s=20&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/02b323373ceddb554b73dda94cf2ad1a3d28a1c7f0616f76a44747806e5de0ed?s=40&#038;d=mm&#038;r=g 2x' class='avatar avatar-20 photo' height='20' width='20' decoding='async'/></span><span class="post-meta__author vcard">Hiten Shah,</span><span class="post-meta__title">Co-founder of Nira</span></a>		</header>
+
+						<div class="post__thumbnail">
+					<img width="1240" height="620" src="https://nira.com/wp-content/uploads/2019/03/G_Suite_History.png" class="attachment-nira-medium size-nira-medium wp-post-image" alt="G Suite History" decoding="async" srcset="https://nira.com/wp-content/uploads/2019/03/G_Suite_History.png 2024w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-300x150.png 300w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-768x384.png 768w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-1024x512.png 1024w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-520x260.png 520w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-630x315.png 630w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-878x439.png 878w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-945x473.png 945w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-1062x531.png 1062w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-1336x668.png 1336w, https://nira.com/wp-content/uploads/2019/03/G_Suite_History-1400x700.png 1400w" sizes="(min-width: 1160px) 620px, (min-width: 1024px) calc(100vw - 540px), (min-width: 1000px) calc(100vw - 440px), (min-width: 860px) calc(100vw - 420px), (min-width: 500px) calc(100vw - 100px), calc(100vw - 60px)" />				</div>
+		
+		<div class="post__content">
+			<p>The paradigm shift from desktop to the cloud is arguably the single most important transition we&#8217;ve seen in modern computing since we first went online in the &#8217;80s. The past fifteen years in particular have seen an exodus of companies migrating their products from desktop clients to cloud-based services, and Google has been a pioneer of cloud-based freemium SaaS from the very beginning.</p>
+<p>Google&#8217;s <a href="https://nira.com/g-suite/" rel="noopener noreferrer" target="_blank">G Suite</a> was many people&#8217;s first taste of cloud-based products. However, what became one of the world&#8217;s leading suites of productivity tools began almost accidentally with the launch of an internal product at Google. That product was Gmail, and it changed everything—not just email. It represented the company&#8217;s first tentative step beyond search. They followed up that success with Google Docs, Sheets, Slides, and more, a collection of tools that ultimately became G Suite.</p>
+<p><img decoding="async" src="https://nira.com/wp-content/uploads/2019/03/g-suite-timeline-graphic.png" alt="G Suite timeline" class="aligncenter size-full" /></p>
+<p>Today, G Suite is used by millions of individuals and businesses all over the world. Despite the ubiquity of G Suite and the resources Google has at its disposal, Google&#8217;s primary competitor in this space—Microsoft—is a fearsome opponent. The battle between the two tech giants shows no signs of ending anytime soon.</p>
+<p>Here are a few of the things I&#8217;ll be looking at in this article:</p>
+<ul>
+<li>How Google has applied consumer-focused design to a product suite aimed primarily at the enterprise.</li>
+<li>Why G Suite was so strategically important for a company that has historically relied on advertising revenue.</li>
+<li>How Google retains the culture of experimentation it pioneered in its early days, even as the company has grown massively—and how this culture drove the development of G Suite.</li>
+</ul>
+<p>Gmail wasn&#8217;t designed to be a standalone product, but an internal tool. It quickly became apparent that Google&#8217;s latest project had vast potential—and Google wasted little time in exploring that potential.</p>
+<h2>2004-2010: Moving Beyond Search</h2>
+<p>In October 2018, Google announced that Gmail had surpassed more than 1.5B users making it the most popular email client in the world. What ultimately became one of Google&#8217;s most popular products was created by a single developer, Paul Buchheit, in just one day back in 2004.</p>
+<p>Buchheit had been fascinated by the idea of a web-based email client since his days as a college student, when he had worked on a personal web-based email project—before even Hotmail became the first big web-based email service in the late &#8217;90s. Previously, Buchheit had worked on Google Groups, and was tasked with creating &#8220;some type of email or personalization product&#8221; as a <a href="https://mashable.com/2018/05/11/google-20-percent-rule/" rel="noopener noreferrer" target="_blank">20%-time project</a>. </p>
+<p>In just one day, Buchheit created the first version of Gmail using JavaScript—the first email client to do so—and repurposed code from Google Groups. It was the first Google product beyond its core search engine and it would change the entire trajectory of Google as a company.</p>
+<p><img decoding="async" src="https://nira.com/wp-content/uploads/2019/03/gmail-beta-2004.jpg" alt="Gmail beta" width="603" height="474" class="aligncenter size-full" /><center><a href="https://time.com/43263/gmail-10th-anniversary/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: Time.com</a></center></p>
+<p>Gmail was officially unveiled on April 1, 2004. In <a href="http://googlepress.blogspot.com/2004/04/google-gets-message-launches-gmail.html" rel="noopener noreferrer" target="_blank">the press release accompanying the launch</a>, Google announced that Gmail would offer users a massive 1GB of free storage—500 times more storage space than Hotmail, which Microsoft had acquired back in 1997 for a comparatively paltry $500 million. Between the timing of the press release and the stunning amount of storage space, many people thought the announcement was another characteristically clever Google April Fool&#8217;s Day hoax.</p>
+<p>Initially, Gmail was invite-only. However, unlike Hotmail, Google didn&#8217;t have to rely on promoting the service at the bottom of each email to attract its initial users. Most email clients at that time offered between 2-4MB of storage. In comparison, Gmail&#8217;s 1GB of storage was almost quite literally unbelievable. Combined with the tool&#8217;s simple yet highly accurate keyword-based search functionality, Gmail was powerfully attractive. </p>
+<p>As word about Gmail spread, Google was already hard at work on the next set of tools that would fundamentally change online productivity. In February 2006, Google launched Gmail for Your Domain in a limited beta. Gmail for Your Domain allowed site administrators to customize Gmail for business use, giving them the power to use custom domains in Gmail accounts instead of the default @gmail.com domain. Just a few months later in August, the company launched Google Apps for Your Domain, an extension of Gmail for Your Domain that incorporated three brand-new tools: its Google Talk instant messaging client, its HTML editor Google Page Creator, and Google Calendar.</p>
+<p><i>&#8220;Organizations of all sizes face a common challenge of helping their users communicate and share information more effectively. A hosted service like Google Apps for Your Domain eliminates many of the expenses and hassles of maintaining a communications infrastructure, which is welcome relief for many small business owners and IT staffers.&#8221; — <a href="https://googlepress.blogspot.com/2006/08/google-launches-hosted-communications_28.html" rel="noopener noreferrer" target="_blank">Dave Girouard</a>, former Vice President and General Manager of Enterprise, Google</i></p>
+<p>With the launch of Google Apps for Your Domain, Google had made its intentions clear. Yet, it wasn&#8217;t immediately apparent why a suite of cloud-based productivity apps was a logical move for Google, given the company&#8217;s strong focus on search and online advertising. However, in hindsight, it was beautifully simple.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-adwords-annual-revenue-2001-2017.png" alt="Google Adwords annual revenue" width="709" height="458" class="aligncenter size-full" /><center><a href="https://www.statista.com/statistics/266249/advertising-revenue-of-google/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: Statista</a></center></p>
+<p>AdWords wasn&#8217;t just Google&#8217;s primary revenue stream. It was a vast treasure trove of user data. Even in 2006, AdWords was generating more than $10B in annual revenue for Google. In addition to billions of dollars, AdWords offered Google incredible insights into the needs and challenges facing small-business owners. Challenges that Google Apps for Your Domain could help them overcome. The launch of Apps for Your Domain was the first step toward providing end-to-end productivity tools for small businesses. Users could access a range of tools to help them run their businesses, completely free of charge and with zero technical overhead, while Google gained even greater insight into what business owners needed. Google was positioning itself to become indispensable to small-business owners.</p>
+<p>Google didn&#8217;t want to just help people <em>promote</em> their businesses. Google wanted to be the platform from which people <em>ran</em> their businesses from start to finish.</p>
+<p><img decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-apps-for-your-domain-screenshot-2006.png" alt="Google Apps for your Domain" class="aligncenter size-full" /><center><a href="https://blogoscoped.com/archive/2006-08-28-n44.html" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: Google Blogoscoped</a></center></p>
+<p>Google wasted little time leveraging its new tools to expand further into the productivity space. In October 2006, Google adapted Apps for Your Domain into a new product aimed at educational institutions, Google Apps for Education. Similar to Apps for Your Domain, Apps for Education allowed schools and universities to use Gmail, Calendar, and other tools with their own branding. </p>
+<p>Unlike Apps for Your Domain, which had clear commercial potential from the outset, Apps for Education was among the first of several experiments that Google embarked upon to learn more about new potential markets for its products. Google was smart to target schools with its emerging suite of products. Not only was Apps for Education completely free of charge for qualifying academic institutions, it was specifically designed to be integrated with schools&#8217; existing email and administrative systems. The free pricing and ease of installation were irresistible to overworked administrators who had been laboring with aging systems for years.</p>
+<p>Later, when Google restructured its pricing, Apps for Education would be practically indispensable. And, most importantly, Google was priming its future user base—school children—to use G Suite apps by introducing them to its tools early. Google&#8217;s entrance into the education sector was also a valuable learning experience for the company. It provided Google with firsthand experience of catering to institutional organizations with legacy software systems and many thousands of users, a process it could later optimize and replicate when it began aggressively targeting the enterprise. </p>
+<p>By 2006, Microsoft had been the top dog in the productivity space for more than a decade. However, despite the strength of its Office product, <a href="https://www.theguardian.com/technology/2006/jul/06/microsoftoffice.microsoft" rel="noopener noreferrer" target="_blank">which had more than 400 million users as of 2006</a>, Microsoft had grown complacent. Much of Office&#8217;s growth in the 2000s had been driven by the fact that it was bundled with many installations of Microsoft&#8217;s Windows OS rather than sales of individual licenses. Although Microsoft would unveil a raft of new features in its Office 2007 product, the company was vulnerable when Google debuted Apps for Your Domain and Apps for Education in 2006. It was a bold, confrontational move that left no doubt as to Google&#8217;s intentions to go after Microsoft&#8217;s uncontested dominance in the document and productivity space.</p>
+<p>In October 2006, Google unveiled the latest additions to its Apps range of products: Docs and Spreadsheets, its word processing and spreadsheet tools. Docs was adapted from a web-based word processor known as Writely, which had been developed by the software development firm Upstartle that Google had acquired for an undisclosed sum in March 2006. This move was aimed squarely at Microsoft Word and Excel.</p>
+<p>Writely was notable in that it was built using the then-new Ajax web development framework, which allowed for updating of web pages without the interruption of page reloads. However, the real technical challenge was adapting these tools for real-time, multi-user collaboration. Enabling multiple users to edit a single document simultaneously was a considerable technical challenge, which is one key area in which Google excelled compared to Microsoft.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/writely-word-processor-tool-screenshot-2006.jpg" alt="writely screenshot" width="940" height="480" class="aligncenter size-full" /><center><a href="https://www.webbyawards.com/winners/2006/web/website-features-and-design/best-practices/writelycom/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: The Webby Awards</a></center></p>
+<p>Similarly, Spreadsheets was based on a tool Google had acquired in 2005, XL2Web, developed by 2Web Technologies. Shortly after acquiring XL2Web, Google launched Spreadsheets as a first-come, first-served limited-access test on Google Labs, which was later rolled out to all Google Accounts to coincide with the launch of Google Apps Premier Edition in February 2007.</p>
+<p>Premier Edition was Google&#8217;s first step in monetizing its new productivity tools. Building on the integrations Google introduced with Apps for Education, Apps Premier Edition was initially priced at $50 per year per user. Upon the release of Premier Edition, Apps for Your Domain was rebranded as Google Apps Standard Edition, while Apps for Education was rebranded as Google Apps for Education. At that time, more than 100,000 businesses were using Apps Standard Edition. Now, Google was ready to move into the enterprise more aggressively. Household goods giant Procter &#038; Gamble, CRM platform Salesforce, and corporate real estate network Prudential Preferred Properties were among Google&#8217;s first enterprise partners.</p>
+<p><i>&#8220;Procter &#038; Gamble Global Business Services has enrolled as a charter enterprise customer of Google Apps, a successful consumer product suite now available to enterprises. P&#038;G will work closely with Google in shaping enterprise characteristics and requirements for these popular tools.&#8221; — <a href="http://googlepress.blogspot.com/2007/02/google-introduces-new-business-version_22.html" rel="noopener noreferrer" target="_blank">Laurie Heltsley</a>, former Director, Procter &#038; Gamble Global Business Services</i></p>
+<p>Google&#8217;s immense financial and technical resources provided the muscle it needed to compete against Microsoft. All Premier Edition users were given 10GB of individual storage, a previously unthinkable amount of space for such an inexpensive product. Premier Edition&#8217;s Service Level Agreement was similarly ambitious, guaranteeing enterprise users 99.9% uptime and 24/7 dedicated customer support. </p>
+<p>Despite Google&#8217;s crystal-clear intentions about its desire to dominate productivity in the enterprise, the company didn&#8217;t neglect its Standard Edition suite of applications. Alongside the launch of Premier Edition, Google introduced two new products as part of Standard Edition: Google Docs and Google Spreadsheets. By this point, Google&#8217;s cloud-based tools couldn&#8217;t compete with the functionality of desktop clients such as Microsoft Office––but luckily, they didn&#8217;t need to. All Google needed was for its Apps to be faster, cheaper, and easier to use than Microsoft&#8217;s tools. </p>
+<p>After Docs and Spreadsheets joined the rest of the Apps family, there were fewer major updates to Apps for the next year or so. Google Sites was launched in February 2008, but the next major release came over a year later when Google announced users could now sync their Premier and Education Edition applications with Microsoft Outlook. This was a huge win for Google. The company had made no secret of its desire to compete with Microsoft in its most valuable market, the enterprise. What Google had to do, however, was find a way to infiltrate companies that had been built on top of Microsoft&#8217;s products.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-apps-sync-outlook-screenshot-2008.jpg" alt="Google Apps Sync" width="1020" height="1086" class="aligncenter size-full" /><center><a href="https://google-calendar-sync.en.softonic.com/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: Softonic</a></center></p>
+<p>Integrating its Premier and Education Edition apps with Outlook was brilliant. Companies could continue to use their Outlook installations to handle corporate email without the misery of actually using the Outlook product, the UI of which had become bloated and confusing even in 2008. Without a doubt, Microsoft realized what Google was trying to do, but refusing to integrate Outlook with Google could have caused significant damage to Microsoft&#8217;s brand and perceptions of its products. With the Outlook integration, Google gained vital opportunities to insert itself into companies&#8217; existing tech stack and prove how much easier and more productive it was to work with Google&#8217;s tools. All Microsoft got out of the deal was saving a little face and potentially losing enterprise customers. </p>
+<p>In July 2009, Google Apps officially exited beta. By this time, Google Apps were being used by more than 1.75M businesses around the world. The primary motivation for the formal announcement was—again—Google&#8217;s desire to appeal to enterprise clients. Its tools were robust yet flexible enough to meet the needs of companies of all sizes, but Google realized that the &#8220;beta&#8221; label on many of its Apps was harming adoption at the enterprise level.</p>
+<p><i>&#8220;We&#8217;ve come to appreciate that the beta tag just doesn&#8217;t fit for large enterprises that aren&#8217;t keen to run their business on software that sounds like it&#8217;s still in the trial phase. So we&#8217;ve focused our efforts on reaching our high bar for taking products out of beta, and all the applications in the Apps suite have now met that mark.&#8221; — <a href="https://googleblog.blogspot.com/2009/07/google-apps-is-out-of-beta-yes-really.html" rel="noopener noreferrer" target="_blank">Matthew Glotzbach</a>, former Director, Product Management, Google Enterprise</i></p>
+<p>Google had not only developed several free tools that were arguably as good as Microsoft&#8217;s paid products, but had done so very quickly. Critics and skeptics had expressed doubts about Google&#8217;s abrupt move away from desktop, but such criticisms were soon forgotten in light of Google Apps&#8217; popularity. However, if Google really wanted to wrestle market share away from Microsoft, it had to achieve a delicate balance of developing consumer-friendly products that people wanted to use that also had the robust functionality that the enterprise clients Google wanted to attract expected.</p>
+<h2>2010-2014: More Experiments, More Products, More Infrastructure</h2>
+<p>In just a few short years, Google had radically diversified its business to move beyond search into the emerging cloud-based productivity space. It had secured several important deals with large enterprise companies such as Procter &#038; Gamble, which had been valuable learning opportunities for a company still exploring the enterprise SaaS sector. Google would spend much of the next several years experimenting and refining its approach, including a lateral move into the hardware space, the rebranding of its ever-expanding range of tools, and the launch of several brand-new products.</p>
+<p>By the end of Q1 2010, more than 2 million companies around the world were relying on Google Apps to run their businesses. Google capitalized on this momentum by launching the Google Apps Marketplace in March of 2010. Similar in appearance to the Google Play Store for Android apps that launched in 2008, the Google Apps Marketplace offered businesses a range of cloud-based productivity tools created by third-party app developers. Apps from more than 50 developers were available at launch, many of which offered businesses even more utility, such as Intuit&#8217;s Online Payroll and a software development suite from Atlassian that allowed software engineers to move seamlessly between Google Apps and JIRA.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-apps-marketplace-screenshot-2010-expensify-page.png" alt="Google Apps Marketplace" width="954" height="602" class="aligncenter size-full" /><center><a href="https://blog.expensify.com/2010/03/09/what-google-apps-marketplace-means-to-your-small-business/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: Expensify</a></center></p>
+<p>Google Apps Marketplace was a win-win for everybody. Google was able to offer companies an even greater range of tools and applications to help them run their businesses without having to develop these tools in-house. Companies could now handle even more routine tasks in the cloud for free or very inexpensively without being forced to pay thousands of dollars for custom application deployments across their organizations. Third-party developers got to market their apps and tools to a significantly bigger market and had the added benefit of being affiliated with Google. </p>
+<p><i>&#8220;We&#8217;ve found that when businesses begin to experience the benefits of cloud computing, they want more. We&#8217;re often asked when we&#8217;ll offer a wider variety of business applications—from accounting and project management to travel planning and human resources management. Today, we&#8217;re making it easier for these users and software providers to do business in the cloud with a new online store for integrated business applications.&#8221;</i></p>
+<p>By the summer of 2010, Google had been working with dozens of the world&#8217;s largest enterprise firms and had learned a great deal about the unique needs of these organizations. The company applied this newfound knowledge to its next experimental endeavor in July 2010 with the launch of <a href="https://googleblog.blogspot.com/2010/07/introducing-google-apps-for-government.html" rel="noopener noreferrer" target="_blank">Google Apps for Government</a>. </p>
+<p>What was particularly smart about Google Apps for Government wasn&#8217;t necessarily the considerable revenue potential of offering cloud-based IT services to state and federal government agencies—the immense volume of data that working with the federal government offered was what Google really wanted. Even in 2010, Google had more raw computing power than virtually every single corporate entity on the planet. By offering its services as the IT and cloud-computing provider of the U.S. government, Google would not only gain unprecedented access to a wealth of invaluable demographic, financial, and policy data, but also make itself fundamentally indispensable to one of the largest institutional organizations in the world.</p>
+<p>However, as strategic as the launch of Google Apps for Government was, it did create some problems for Google. Not least of which was the increasingly confusing range of various collections of apps under the Google Apps umbrella. To streamline and simplify its expanding range of service tiers, Google Apps Premier Edition was rebranded as Google Apps for Business, and Google Apps Standard Edition was rebranded as Google Apps.</p>
+<p>As necessary as the rebrand was, it actually served two purposes. First, it simplified the product tiers to make it more obvious as to who the target audience for each tier actually was. Second, it laid the foundation for the next phase of Google&#8217;s strategy to monetize its suite of tools, which would begin in April 2011 with restrictions to the maximum number of users at a company that could sign up for a free Google Apps account to just 10 (reduced from 50) and the introduction of monthly billing for its Business plans.</p>
+<p>However, the rebranding of Google Apps in November 2010 was overshadowed by one of Google&#8217;s single biggest product announcements to date. Its Chrome operating system.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/chrome-os-screenshot-2010.jpg" alt="Chrome OS" width="1364" height="634" class="aligncenter size-full" /><center><a href="https://plus.google.com/+FrancoisBeaufort/posts/GhHWTLTzi8Q" rel="noopener noreferrer" target="_blank" style="color:#767E9D">François Beaufort</a></center></p>
+<p>Chrome signaled a major shift in Google&#8217;s thinking as a company. By the end of 2010, AdWords had generated more than $28 billion in annual revenue for Google, a 180% increase from the $10 billion in revenue Google earned from AdWords when Apps first launched in 2006. However, despite the phenomenal revenues that Google&#8217;s advertising business was driving, some investors had expressed concern that Google was too heavily dependent on advertising as a revenue stream. The announcement of Chrome OS revealed Google&#8217;s intentions to align itself much more closely with its leading competitors, Microsoft and Apple, both of which had robust hardware businesses. </p>
+<p>Unfortunately for Google, it had waited far too long to get into the hardware game.</p>
+<p>By the time Chrome OS was announced in 2010, Google&#8217;s Chrome web browser had been available for two years and was installed on approximately 8% of PCs worldwide. Chrome OS was an extension of the Chrome browser. It looked the same, felt the same, and technically speaking, arguably was the same, with some minor differences in architecture. Chrome the web browser had laid the groundwork that Chrome the operating system would continue, namely making the notion of local hard-disk storage obsolete. Google had helped businesses migrate their productivity to the cloud—now it wanted to migrate the contents of everybody&#8217;s hard drives to the cloud, too.</p>
+<p>What Google had failed to account for, however, was the incredible pace with which the consumer IT hardware market would change in the interim. When Google first began developing its Chrome browser in 2008, the netbook market appeared to be the next major paradigm shift in home computing. They were lightweight enough to be practical and highly portable, and seemed ideal for working with cloud-based tools like Google Apps. However, as Google developed its Chrome OS between 2008 and 2010, Apple single-handedly altered the landscape of the hardware market with the release of the iPad. By the time Chrome OS was unveiled to the world, netbook sales had been devastated by the iPad&#8217;s runaway sales––a trend that would continue for the next several years. Correlation doesn&#8217;t always equal causation, of course, but the impact was significant.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/netbook-versus-ipad-sales-2007-2013.jpg" alt="Netbook vs. iPad" width="695" height="406" class="aligncenter size-full" /><center><a href="https://ignitionframework.com/innovation-lessons-steve-jobs-apple-story-ipad/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: Ignition Framework</a></center></p>
+<p>In April 2012, the company announced the launch of Google Drive, its online storage service. The launch of Drive was critically important for Google. Not only was Drive integral to the future of its Apps products, it was an aggressive play by Google to branch out into a competitive space. By the time Google released Drive, Dropbox already had more than <a href="https://www.dropbox.com/static/docs/DropboxFactSheet.pdf" rel="noopener noreferrer" target="_blank">50 million users</a>, and both Apple and Microsoft were offering cloud-storage products. </p>
+<p>Drive was a strong product right out of the gate and built on the successful strategy Google had used with Gmail. Drive was available on PC, Mac, Android, and iOS from launch, and Google Apps users were given 5GB of storage for free. This put Drive on equal footing with Apple&#8217;s iCloud, which also offered 5GB of free storage at that time, and offered more than twice the 2GB of storage offered by Dropbox. However, it fell short of the 7GB offered by Microsoft&#8217;s SkyDrive service (which was renamed to OneDrive in 2013 <a href="https://www.bbc.com/news/technology-23530337" rel="noopener noreferrer" target="_blank">following a lawsuit filed by British broadcaster BSkyB</a>). Power users could pay more for additional storage space, starting at $4 per month for an additional 20GB of space, and could purchase up to 16TB, an incredible amount of space at that time. Drive also boasted robust security features, with strong file encryption as standard and optional two-step verification.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-drive-2014-screenshot.jpg" alt="Google Drive screenshot" width="553" height="369" class="aligncenter size-full" /><center><a href="https://blogs.wsj.com/personal-technology/2014/12/10/google-my-maps-lets-you-create-and-save-custom-maps/" rel="noopener noreferrer" target="_blank" style="color:#767E9D">Source: WSJ</a></center></p>
+<p>Committed to fighting a losing battle, Google announced the release of the first Chromebook netbook computer in November 2012. The Chromebook was popular with die-hard Google loyalists and casual users, but would ultimately fail to become the hardware success story Google had hoped for. The experience of using the Chromebook was solid. The machines were fast, with a cold boot taking just 15 seconds or less. Chrome OS&#8217;s UI was sleek and elegant, and felt highly responsive to use. The first Google Chromebook, the Cr-48, also featured some interesting design choices, such as shortcut keys instead of traditional function keys and a dedicated search key that replaced the Caps Lock key.</p>
+<p>However, it wasn&#8217;t enough. It looked and felt too much like a conventional laptop, and the machine&#8217;s dependency on the cloud meant that Chromebooks had limited offline utility. However, Google&#8217;s biggest mistake wasn&#8217;t designing the wrong kind of hardware—it was betting big on browsers. Google was ultimately proven right about its instincts on cloud computing and the future of SaaS products. It was dead wrong about the future of cloud computing being centered around a web browser. Despite moderately strong initial sales of the Chromebook, sales of Apple&#8217;s iPad soon outpaced Google&#8217;s netbook. While a largely failed hardware launch might have doomed other companies, Google wasn&#8217;t deterred. On the contrary, the development and launch of the Chromebook was another valuable lesson learned. </p>
+<p>Google continued to refine its monetization strategy around Apps. In December 2012, Google announced that all businesses, regardless of size, would now have to use Google Apps for Business if they wanted to access Google&#8217;s cloud-based tools. Until that point, companies had the option of using Google Apps Standard Edition.</p>
+<p><i>&#8220;When we launched the premium business version we kept our free, basic version as well. Both businesses and individuals signed up for this version, but time has shown that in practice, the experience isn&#8217;t quite right for either group.&#8221; — <a href="https://cloud.googleblog.com/2012/12/changes-to-google-apps-for-businesses.html" rel="noopener noreferrer" target="_blank">Clay Bavor</a>, former Director of Product Management, Google Apps</i></p>
+<p>Connecting its many different tools and services to a single Google account was brilliant. Google knew it would face steep competition with its cloud-based storage product. However, Gmail was by far the best free web-based email client available. By June 2012, <a href="https://googleblog.blogspot.com/2012/06/chrome-apps-google-io-your-web.html" rel="noopener noreferrer" target="_blank">Gmail had more than 425 million monthly active users</a>—all of which also had a Google Account. By connecting Gmail—and, by extension, users&#8217; Google Accounts—to all its other cloud-based services, Google&#8217;s competitive differentiator became the ease with which Google users could move between various products. This frictionless, seamless connectivity was Google&#8217;s ace in the hole.</p>
+<p>Even if Apple, Dropbox, and Microsoft upped their free storage limits, users still had to manually move between Google and third-party services, which was relatively easy—just not as easy as moving from one Google product to another. The connectivity of Google&#8217;s search functionality within Drive, Apps, and even Gmail was another compelling reason for Google users to use Google&#8217;s products over competing offerings.</p>
+<p>To further streamline its increasing range of cloud-based services, Google applied a global storage limit for paid Google Accounts in May 2013. Until that point, Drive storage was limited to 5GB, whereas Gmail was limited to 25GB. After the change, premium subscribers could spread out their 30GB total storage limit across Gmail and Google Drive however they saw fit. Similar storage limit restructuring was also applied to Google&#8217;s basic accounts, giving free users more control over how their 15GB of storage was allocated. It was a comparatively small change, but the elimination of the arbitrary separation of storage limits was another positive step for free and premium users alike.</p>
+<p>A few months later in September 2013, Google finally released desktop versions of its Apps. This announcement coincided with the fifth anniversary of its Chrome browser, and were made available for both Windows and Mac OS users, provided users of those platforms also used Google&#8217;s Chrome browser.</p>
+<p>The decision to support desktop versions of its Apps served several purposes for Google:</p>
+<ol>
+<li>It made Apps a much more attractive proposition for business users who were looking for an alternative to Microsoft Office but did not yet completely trust cloud-based productivity tools</li>
+<li>It encouraged adoption of both Apps and Chrome on PC and Mac platforms, while also driving adoption of Google&#8217;s Chrome browser on those operating systems</li>
+<li>It broadened the potential reach of Google Apps significantly</li>
+<li>It appealed to third-party software developers who could write software for the web as opposed to developing multiple versions of the same tools for different computing environments</li>
+</ol>
+<p>For all the advantages that the desktop release of Apps offered, it was also a tacit admission that Google&#8217;s vision of an online-only future was a little optimistic—at least in terms of how soon we&#8217;d be reminiscing about the bygone age of physical hard drives. </p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-apps-unlimited-logo-illustration.jpg" alt="Google Apps Unlimited" width="800" height="312" class="aligncenter size-full" /></p>
+<p>In June 2014, Google Apps underwent the second of its three major rebrands with the launch of Google Apps Unlimited. Essentially the same product as Google Apps for Business, Google Apps Unlimited came with all the features of Apps for Business, with the exception that users would now receive unlimited storage space for just $10 per user, per month. The only real restriction was that companies with just four users or fewer were capped at 1TB of storage per user. Companies couldn&#8217;t selectively choose which users were upgraded to Unlimited, however; either every user upgraded, or nobody did.</p>
+<p>Between 2010 and 2014, Google managed to make a dent in Microsoft&#8217;s market share of the productivity vertical. Just not as big a dent as Google would have liked. To succeed in its ambitions to compete with Microsoft, Google had to think bigger than just browser-based apps. To do so, Google would do what it does best which is to optimize its products constantly and methodically. In the coming years, such improvements would come in the form of smarter apps built upon Google&#8217;s vast reams of user data and its cutting-edge machine learning technology.</p>
+<h2>2015-Present: Smart Apps, Smarter Tech</h2>
+<p>By 2015, G Suite was being used by millions of individuals and companies around the world. Although its Premium plans were a valuable revenue stream, Google realized that further product development would be key to winning its war against Microsoft. That&#8217;s why, from 2015 onward, Google doubled down on improving G Suite&#8217;s apps to be smarter, more efficient, and more helpful to individual users and enterprise clients alike. It began by going back to its roots by improving Gmail.</p>
+<p>In March 2015, Google unveiled Smart Reply, one of the biggest updates to Gmail in years. Smart Reply was essentially an extension of Google Suggest, the URL completion tool that <a href="http://allthingsd.com/20130823/nearly-a-decade-later-the-autocomplete-origin-story-kevin-gibbs-and-google-suggest/" rel="noopener noreferrer" target="_blank">junior software engineer Kevin Gibbs had built singlehandedly on a bus way back in 2004</a>. Smart Reply scanned users&#8217; emails for contextual keyword clues, then offered up to three suggested responses based on the content of the email.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/gmail-smart-reply-example-screenshot.png" alt="Gmail Smart Reply" width="652" height="564" class="aligncenter size-full" /> </p>
+<p>Smart Reply is one of those product features you&#8217;ve really got to experience firsthand. For desktop Gmail users, Smart Reply might not feel particularly revolutionary. If you&#8217;ve used Gmail on mobile, however, you&#8217;re probably already an enthusiastic Smart Replier, or have at least tried it once or twice. What&#8217;s most exciting about Smart Reply isn&#8217;t necessarily the time savings offered––though the most hardcore productivity evangelists will no doubt treasure those precious few seconds that Smart Reply saves them––but rather what Smart Reply tells us about Google&#8217;s plans.</p>
+<p>If Google can save us minutes now, it will save us hours in the future. </p>
+<p>Google&#8217;s productivity team kept a relatively low profile after the introduction of Smart Reply. That changed in September 2016 when Google formally announced the third and final rebrand of Apps to G Suite, a decade after the launch of Google Apps for Your Domain.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/g-suite-logo-concept.png" alt="G Suite logo concept" width="800" height="526" class="aligncenter size-full" /></p>
+<p>This rebrand wasn&#8217;t just necessary to minimize confusion about its various product offerings—it was the strongest indication yet of Google&#8217;s intention to aggressively pursue the enterprise cloud-based productivity market. Until that point, Google had primarily served educational institutions and startups (and, to a lesser extent, government agencies) with its business tools. This had been an invaluable learning experience for Google, particularly during its first tentative steps into the productivity market. However, colleges and startups weren&#8217;t going to cut it in terms of long term revenue or market share. As of 2015, <a href="https://www.recode.net/2017/3/18/14955654/short-history-g-suite" rel="noopener noreferrer" target="_blank">Google held just 3% of the enterprise productivity market</a> and had earned just shy of $400 million in annual revenue. Microsoft, on the other hand, controlled approximately 95% of the enterprise productivity space and had earnings of almost $12.7 billion.</p>
+<p><i>&#8220;There&#8217;s a lot to like about Google G Suite, especially if you&#8217;re either using the free version or taking advantage of the paid version&#8217;s professional email and conferencing. But comparing it to the omnipotent Office 365 is like, to steal a simile from Stephen King, comparing a flashlight to a lighthouse.&#8221; — <a href="https://uk.pcmag.com/business/77669/at-home-with-google-g-suite" rel="noopener noreferrer" target="_blank">Eric Grevstad</a>, PCMag columnist</i></p>
+<p>The next phase of Google&#8217;s enterprise charm offensive came a few months after the G Suite rebrand, when Google rebranded its enterprise business as Google Cloud in September 2016. As before, this rebrand was necessary to distinguish Google&#8217;s ever-increasing range of platforms and products, particularly as the company geared up to go after the world&#8217;s biggest tech companies. However, the rebrand itself wasn&#8217;t the exciting part––it was the machine learning tools that the enterprise clients Google was going after would soon be able to take advantage of.</p>
+<p>Microsoft Office may have had a significantly larger enterprise user base and higher revenues, but Google had more raw computing power. <a href="https://cloud.google.com/blog/products/gcp/google-cloud-machine-learning-now-open-to-all-with-new-professional-services-and-education-programs" rel="noopener noreferrer" target="_blank">Google&#8217;s Cloud Machine Learning product</a>, which was made available to all businesses with the Google Cloud rebrand, allowed companies to train their own neural networks using their own data, but with Google&#8217;s computational muscle. This was Google&#8217;s competitive differentiator. It could offer productivity tools to rival Microsoft Office and the technical horsepower that could compete with Amazon Web Services and similar platforms. Combined with its cutting-edge machine learning technology, Google was poised to become a serious threat in the enterprise space.</p>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/google-cloud-components-products.png" alt="Google Cloud Components" width="1162" height="306" class="aligncenter size-full" /></p>
+<p>Google&#8217;s aggressive stance soon paid off. Following the rebrand to G Suite and the introduction of new enterprise-focused tools and services, Google slowly but surely gained ground in the enterprise productivity space. By January 2017, Google had more than <a href="http://blog.workato.com/2017/06/cloud-history-google-suite/" rel="noopener noreferrer" target="_blank">3 million paying G Suite customers worldwide</a>. Just over a year later, in February 2018, that figure had <a href="https://www.compelo.com/google-cloud-ceo-diane-greene-google-next-18/" rel="noopener noreferrer" target="_blank">grown to more than 4 million</a>. </p>
+<p>Most of these users were the smaller companies and startups that had long made up the majority of G Suite&#8217;s user base. Google had, however, managed to attract a steady stream of larger corporations, including Colgate-Palmolive, Nielsen Holdings, and Verizon who were high-profile clients that contributed to the $1.3B in revenue Google earned from sales of G Suite. Every enterprise client that signed up for G Suite gave Google&#8217;s tools more credibility as a serious Office contender. Soon, companies that would have never considered relying on Google&#8217;s tools were examining G Suite&#8217;s potential with renewed curiosity.</p>
+<p><i>&#8220;I have been talking to traditionally conservative companies in government, aerospace, financial services. That would not have happened two years ago.&#8221; — <a href="https://www.reuters.com/article/us-alphabet-gsuite/googles-g-suite-is-no-microsoft-killer-but-still-winning-converts-idUSKBN1FL3ZX" rel="noopener noreferrer" target="_blank">Jeffrey Mann</a>, analyst, Gartner</i></p>
+<p>Microsoft may have the bigger market share, but Google has one crucial advantage over its Goliath-sized competitor—mobile. Microsoft never really &#8220;got&#8221; mobile, especially with regards to Office. This was always an Achilles heel for Microsoft. Office boasted a wealth of sophisticated features that G Suite users may never get, but this doesn&#8217;t necessarily translate to how people work today. People didn&#8217;t love G Suite because of its advanced functionality. They loved it because it was simple, easy, fast, and everywhere. According to Google, almost 75% of time spent in Docs, Sheets, and Slides is collaborative. This percentage is so high because, unlike Office, G Suite is wherever people need it to be—on the mobile device in their pocket, on the tablet in their bag, or on the desktop in their office. Microsoft has invested a great deal of time, money, and effort trying to mimic this seamless, cross-platform experience. Unfortunately for Microsoft, the company still hasn&#8217;t solve this problem and caught up.</p>
+<p>In January 2019, <a href="https://techcrunch.com/2019/02/11/google-docs-gets-an-api-for-task-automation/" rel="noopener noreferrer" target="_blank">Google announced the launch of a new API for Docs</a> that allows users to automate a range of routine tasks within its word-processing tool. The API was in development from April 2018, during which time several companies adapted the API for internal use-cases. Automation tool developer Zapier, for example, used the Docs API to help users create offer letters based on a range of preset templates. Netflix used it to streamline and automate its internal documentation process. </p>
+<p>What&#8217;s really exciting about the Docs API isn&#8217;t the range of tasks users can now automate––it&#8217;s what Google will do with this technology moving forward. The Docs API is one of the clearest signals yet that Google fully intends to transform how we work by eliminating many of the burdensome, time-consuming tasks that take up so much of our time. This has the potential to be an even more profound shift in productivity compared to the initial move from desktop clients to the cloud.</p>
+<p>If any company could come close to jeopardizing Microsoft&#8217;s dominance of the productivity space (especially in the enterprise), it is Google. Despite several missteps, Google learned a great deal about how to combine the functionality of enterprise products with the accessibility and aesthetic of consumer-focused apps. What will really set Google apart from Microsoft in the coming years will be how well it can incorporate machine learning technology to G Suite, and how it can further leverage its unrivaled computing power to help the next generation of entrepreneurs start smarter companies.</p>
+<h2>Where Could G Suite Go From Here?</h2>
+<p>Trying to predict Google&#8217;s next moves is always an exercise in creativity. That said, when it comes to G Suite, there are several likely moves Google could make. Where could G Suite go from here?</p>
+<ol>
+<li><strong>More machine learning tech/automation.</strong> The sophistication of its machine learning tech is one of the few areas in which Google genuinely has the upper-hand over Microsoft. As such, we&#8217;re likely to see more focus on the kind of efficiencies we&#8217;ve seen with recent updates to Gmail such as Smart Reply. If Google can save us minutes per week now, they&#8217;re likely aiming to save us hours in the near future.</li>
+<li><strong>More features/higher pricing for enterprise clients, more free stuff for individuals.</strong> Google cannot rest on its laurels if it hopes to continue gaining market share in either the consumer or enterprise market. It seems likely that Google will continue to develop additional features and functionality for its large enterprise clients and the pricing increases that are likely to accompany such a move. As well as offering even more free perks to individual users, such as more Drive storage space to keep pace with competitors in the consumer space such as Apple and Dropbox.</li>
+<li><strong>A major acquisition to halt/preempt potential competition.</strong> Google lost out big to Microsoft by failing to acquire GitHub. Google is also at risk of further competition from its lack of a direct Slack competitor. It&#8217;s possible that Google may acquire a significant competitor like Slack (or Atlassian, for a more enterprise-friendly acquisition) rather than risk investing the time necessary to develop a competing product internally.</li>
+</ol>
+<h2>What Can We Learn From G Suite?</h2>
+<p><img loading="lazy" decoding="async" src="https://nira.com/wp-content/uploads/2019/03/g-suite-lessons.png" alt="G Suite lessons" width="1600" height="960" class="aligncenter size-full" /></p>
+<p>1. <strong>Never stop experimenting.</strong> Google&#8217;s internal culture of constant experimentation and risk-taking has proven to be an important driver of growth at Google as well as a constant learning process for the company. Though most startup founders can&#8217;t launch a netbook &#8220;to see what happens,&#8221;  there are many small experiments that startups can run. </p>
+<p>Take a look at your product and answer the following:</p>
+<ul>
+<li>What experiments can we run now? What do we hope to learn from those experiments? How quickly can we set them up? How will we measure them?</li>
+<li>Google&#8217;s ambitions for its hardware projects and Chrome OS were crushed by the surprise launch and popularity of Apple&#8217;s iPad. Regardless of whether yours is a physical product or a digital service, how are you identifying potential vulnerabilities that could emerge in a rapidly changing market? What kind of risks do those threats pose to your your product?</li>
+<li>Google saw opportunity in Microsoft&#8217;s complacency, and capitalized upon it by making a free product that was faster and easier to use. A move that was a radical departure from its core search business back in 2004. Can you identify similar opportunities in your own industry? What might they look like?</li>
+</ul>
+<p>2. <strong>Don&#8217;t be afraid to kill projects that aren&#8217;t working out.</strong> Just as Google has never been shy about trying new things and betting on projects that never took off (Google Glass, anyone?), entrepreneurs shouldn&#8217;t be afraid to &#8220;kill their darlings&#8221; and pull the plug on products and even experiments that aren&#8217;t delivering. </p>
+<p>Think back over your product&#8217;s history so far:</p>
+<ul>
+<li>Be honest—have you ever fallen prey to <a href="https://www.lifehack.org/articles/communication/how-the-sunk-cost-fallacy-makes-you-act-stupid.html" rel="noopener noreferrer" target="_blank">the sunk-cost fallacy</a>? If so, what would you have done differently?</li>
+<li>Conversely, think about a time when you canceled a project or stopped development of a new feature. What would have happened if you had allowed the experiment to proceed?</li>
+<li>Google has never been shy about trying new things. However, even the company&#8217;s failures have been valuable learning opportunities that the company has used to inform its future plans. When was the last time you learned something valuable from a failed initiative, and how did you apply what you learned to your future initiatives?</li>
+</ul>
+<p>3. <strong>Going after larger clients is a great way to learn.</strong> In G Suite&#8217;s earliest days, the company intentionally targeted massive companies like Salesforce and Procter &#038; Gamble, even though its enterprise offerings at that time were a little lacking. This was an immensely valuable learning experience for the G Suite team, and offered unprecedented insight into what enterprise clients need and how they work.</p>
+<p>Think about your product, the industry you&#8217;re in, and how you&#8217;re marketing and positioning your product:</p>
+<ul>
+<li>If you could magically land your dream client or customer overnight, who would it be and what might you learn from securing their business?</li>
+<li>How could you prove the value of your product to a client or company? What would you have to do to make this happen?</li>
+<li>Let&#8217;s say you&#8217;re developing a SaaS product with a primarily B2B target market. A large, household-name brand approaches you with a wish list of three features they&#8217;d like to see in your product that would make this brand consider using your product—but you can only build one. How would you prioritize which feature to build, and what impact would this have on your growth strategy?</li>
+</ul>
+<h2>Heads in the Cloud</h2>
+<p>It&#8217;s been fascinating to watch Google gradually iterate on G Suite over such a lengthy period—not to mention how shrewdly it has seized precious market share from Microsoft. </p>
+<p>G Suite might never be the Office killer-app that many believed it would be, but Google doesn&#8217;t need to beat Microsoft in order to succeed. For millions of users, G Suite overtook Office years ago. What remains to be seen is what Google will do with its increasingly popular productivity suite in the coming years and how Microsoft and hungry newcomers alike will respond.</p>
+<p><strong>Do you use G Suite?</strong> <em>You can find your G Suite documents, alongside documents from other apps, in <a href="https://nira.com" rel="noopener noreferrer" target="_blank">3 clicks or less by using FYI</a>.</em></p>
+<div class="essb_break_scroll"></div>		</div>
+	</div>
+
+	
+	
+</article>
+<aside class="blog-sidebar">
+    <section class="blog-sidebar__section">
+    <h3 class="blog-sidebar__heading">Top Posts</h3>
+    <ul class="blog-sidebar__list">
+      
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/why-nira/" target="_blank">What is Nira?</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com" target="_blank">Protect company documents from unauthorized access</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/employee-security-practices/" target="_blank">Over 45% of employees admit to taking documents from former employers</a>
+        </li>
+      
+            </ul>
+  </section>
+  <section class="blog-sidebar__section">
+    <h3 class="blog-sidebar__heading">Cybersecurity and IT Newsletter</h3>
+    <ul class="blog-sidebar__list">
+      
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/newsletter/" target="_blank">Nira Newsletter</a>
+        </li>
+      
+            </ul>
+  </section>
+  <section class="blog-sidebar__section">
+    <h3 class="blog-sidebar__heading">Ebooks and Briefs</h3>
+    <ul class="blog-sidebar__list">
+      
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/microsoft-copilot-buyers-guide/" target="_blank">The Buyer's Guide to Microsoft Copilot</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/google-vault-guide/" target="_blank">The Complete Guide to Google Vault </a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/google-security-investigation-tool/" target="_blank">How to use Google's Security Investigation Tool for Google Drive</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/best-practices-for-document-security-in-google-workspace/" target="_blank">Best Practices for Document Security in Google Workspace</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/maximizing-data-security-with-google-labels" target="_blank">Maximizing Data Security with Google Labels: A Comprehensive Guide</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/best-practices-for-protecting-company-documents-from-personal-account-access/" target="_blank">Best Practices for Protecting Company Documents from Personal Account Access</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/document-security-gaps-after-a-major-layoff/" target="_blank">The Seven Document Security Gaps Every Company Has After a Major Layoff</a>
+        </li>
+      
+            </ul>
+  </section>
+  <section class="blog-sidebar__section">
+    <h3 class="blog-sidebar__heading">Checklists</h3>
+    <ul class="blog-sidebar__list">
+      
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/file-security-audit-checklist/" target="_blank">File Security Audit Checklist</a>
+        </li>
+      
+            </ul>
+  </section>
+  <section class="blog-sidebar__section">
+    <h3 class="blog-sidebar__heading">Surveys and Reports</h3>
+    <ul class="blog-sidebar__list">
+      
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/state-of-information-security/" target="_blank">The State of Information Security: Tools, Budgets, and Bandwidth</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/state-of-cloud-collaboration-risk/" target="_blank">State of IT: Cloud Collaboration Risk </a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/it-access-management/" target="_blank">The State of IT Access Management</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/state-of-dlp/" target="_blank">The State of Data Loss Prevention</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/zero-trust-adoption/" target="_blank">The State of Zero Trust Strategy Adoption</a>
+        </li>
+      
+        
+        <li class="blog-sidebar__item">
+          <a class="blog-sidebar__link" href="https://nira.com/remote-offboarding-security/" target="_blank">The State of Offboarding Security For Remote Work</a>
+        </li>
+      
+            </ul>
+  </section>
+<div class="blog-sidebar__section">
+  <h3 class="blog-sidebar__heading">Search</h3>
+  
+<form role="search" method="get" class="search-form " action="https://nira.com/">
+	<label for="search-form-6ade739681608">
+		<span class="screen-reader-text">Search for:</span>
+	</label>
+	<div class="fieldgroup">
+		<input type="search" id="search-form-6ade739681608" class="search-input" placeholder="Try &quot;Data Security&quot;" value="" name="s" />
+		<button type="submit" class="search-submit">
+			<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+			<span class="screen-reader-text">Search</span>
+		</button>
+	</div>
+</form>
+</div></aside>
+
+</section>
+
+<section class="blog-logo-list">
+	
+<div class="logo-block type-mono-dark">
+      <h3 class="logo-block__heading">
+      Incredible companies use <strong>Nira</strong>    </h3>
+    <div class="logo-block__logos" style="opacity:1;">
+                  <img class="logo-block__logo color GitLab" src="https://nira.com/wp-content/uploads/2022/11/gitlab.png" alt="GitLab" width="119.2" height="25.6" />
+                    <img class="logo-block__logo color HackerOne" src="https://nira.com/wp-content/uploads/2022/04/hackerone.png" alt="HackerOne" width="120.8" height="24" />
+                    <img class="logo-block__logo color Essence" src="https://nira.com/wp-content/uploads/2022/04/essence.png" alt="Essence" width="128" height="20" />
+                    <img class="logo-block__logo color RapidSOS" src="https://nira.com/wp-content/uploads/2022/12/rapidSOS.png" alt="RapidSOS" width="132.8" height="32" />
+                    <img class="logo-block__logo color SurveyMonkey" src="https://nira.com/wp-content/uploads/2024/04/surveymonkey.png" alt="SurveyMonkey" width="187.6" height="28" />
+                    <img class="logo-block__logo color Ad Hoc" src="https://nira.com/wp-content/uploads/2022/04/adhoc.png" alt="Ad Hoc" width="124" height="24" />
+                    <img class="logo-block__logo color Moloco" src="https://nira.com/wp-content/uploads/2023/07/moloco.png" alt="Moloco" width="114.4" height="30.8" />
+        </div>
+</div></section>
+
+      
+    </main>
+
+              <footer class="site-footer standard">
+        
+        <section class="faqs ">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+  <div class="faq-group" data-accordion>
+          
+      <details class="faq ">
+        <summary>
+          <div class="faq__question">
+            What is Nira?            <i data-css-icon="plus"></i>
+          </div>
+        </summary>
+        <div class="faq__answer">
+          <p>Nira’s Data Access Governance system provides complete visibility of internal and external access to company documents. Organizations get a single source of truth combining metadata from multiple APIs to provide one place to manage access for every document that employees touch. Nira currently works with Google Workplace, Microsoft 365, and Slack. With more integrations coming in the near future.</p>
+        </div>
+      </details>
+
+          
+      <details class="faq ">
+        <summary>
+          <div class="faq__question">
+            Who is Nira for?            <i data-css-icon="plus"></i>
+          </div>
+        </summary>
+        <div class="faq__answer">
+          <p>Nira is used by administrators of cloud applications, typically IT and Security teams. Customers include organizations of all sizes from hundreds to thousands of employees. Nira's largest customers have many millions of cloud documents that they are being collaborated on.</p>
+        </div>
+      </details>
+
+          
+      <details class="faq ">
+        <summary>
+          <div class="faq__question">
+            How secure is Nira?            <i data-css-icon="plus"></i>
+          </div>
+        </summary>
+        <div class="faq__answer">
+          <p>We take the security of your data seriously. Nira has it's SOC 2 Type 2 certification for three trust service criteria (Security, Availability, and Confidentiality) and is audited annually. Nira has also attained its International Organization for Standardization’s (ISO) 27001 certification. Read more about our security program <a href="https://nira.com/security/" target="_blank">here</a>.</p>
+        </div>
+      </details>
+
+          
+      <details class="faq ">
+        <summary>
+          <div class="faq__question">
+            How easy is Nira to set up?            <i data-css-icon="plus"></i>
+          </div>
+        </summary>
+        <div class="faq__answer">
+          <p>Setup in 5 minutes or less. No agents required. All integrations are via native APIs. Nira will give you complete visibility into the state of your cloud collaboration applications. No further configuration required. Access control tasks that used to take hours or even days, now take just a few minutes.</p>
+        </div>
+      </details>
+
+          
+      <details class="faq ">
+        <summary>
+          <div class="faq__question">
+            How much does Nira cost?            <i data-css-icon="plus"></i>
+          </div>
+        </summary>
+        <div class="faq__answer">
+          <p>Nira is priced on a per-account basis. Pricing plans are available for startups, small/medium businesses, and large enterprises too. Enterprise capabilities with additional features and premium support are available for organizations with 1,000 or more accounts. <a href="/contact-us">Contact us</a> to get more details.</p>
+        </div>
+      </details>
+
+      </div>
+  <form 
+  class="email-form request-demo__form align-center standard inset"
+>
+  <div class="form-group request-demo__form-group">
+    <input type="hidden" name="nira_from_landing" value="true" />
+              <input type="hidden" name="nira-action-url" value="https://form.typeform.com/to/LqEgdmWW?typeform-medium=embed-snippet" />
+        <label class="email-label">
+      <span class="request-demo__email-label">Your work email</span>
+      <input class="request-demo__email-input email_input" type="email" name="nira_email" />
+    </label>
+    <button class="button request-demo__button white" type="submit" aria-haspopup="dialog">
+      <svg class="nira-shield" width="16" height="19" viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg"><path d="M15.137 2.927c.28 3.147-.282 6.155-1.688 9.024-1.272 2.596-3.326 4.695-6.16 6.3-.14.08-.283.16-.428.238V0c3.04.094 5.799 1.07 8.276 2.927ZM5.82.002v18.451c-.507-.277-.992-.57-1.455-.879V.124A14.99 14.99 0 0 1 5.82.002Zm-2.91.393v16.093a15.5 15.5 0 0 1-.832-.747V.623c.274-.085.552-.16.832-.228Zm-2.495.858v12.57A13.27 13.27 0 0 1 0 13.21V1.45c.138-.068.277-.134.416-.197Z" fill="currentColor" fill-rule="evenodd"/></svg>      See a Demo    </button>
+  </div>
+  <div class="errorBox">
+    Please supply a work email address. <a class="helper-text" href="https://nira.com/contact-us">Having&nbsp;trouble?</a>
+  </div>
+      <p class="">You'll see how quick and easy controlling document access can be.</p>
+  </form></section>
+        <div class="bin">
+          <div class="footer-container">
+            <div class="blurb">
+              <svg class="nira-logo" width="79" height="25" viewBox="0 0 79 25" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nira logo"><g fill="none" fill-rule="evenodd"><path d="M35.373 24.725c.524 0 1.032-.034 1.522-.103.49-.069.85-.138 1.078-.207V13.652c0-2.017-.696-3.594-2.087-4.728-1.391-1.135-3.375-1.703-5.952-1.703-1.437 0-2.743.172-3.917.516-1.175.344-2.15.791-2.925 1.341a4.161 4.161 0 0 0-1.077 1.066c-.263.39-.394.895-.394 1.513v10.317c0 .573.074 1.037.223 1.393.148.355.359.636.632.842.274.206.61.344 1.01.413.399.069.849.103 1.35.103.525 0 1.033-.034 1.523-.103.49-.069.85-.138 1.078-.207V12.483c.319-.23.7-.401 1.145-.516a5.392 5.392 0 0 1 1.352-.172c.684 0 1.225.166 1.625.499.399.332.598.854.598 1.564v8.116c0 .573.074 1.037.223 1.393.148.355.359.636.632.842.274.206.61.344 1.01.413.399.069.849.103 1.35.103ZM44.229 6.19c.958 0 1.727-.298 2.309-.894.581-.596.872-1.33.872-2.201s-.29-1.605-.872-2.2C45.956.297 45.187 0 44.228 0c-.957 0-1.727.298-2.308.894-.582.596-.873 1.33-.873 2.2 0 .872.291 1.606.873 2.202.581.596 1.35.894 2.309.894Zm.308 18.535c.501 0 .997-.04 1.488-.12.49-.08.86-.144 1.111-.19V10.42c0-.574-.074-1.038-.222-1.393a1.984 1.984 0 0 0-.633-.843 2.295 2.295 0 0 0-1.009-.412c-.399-.07-.85-.103-1.351-.103-.502 0-.998.04-1.488.12-.49.08-.861.143-1.112.189v13.996c0 .573.074 1.037.222 1.393.149.355.36.636.633.842.274.206.61.344 1.01.413.399.069.849.103 1.35.103Zm9.13 0c.524 0 1.031-.034 1.522-.103.49-.069.85-.138 1.077-.207V12.69a5.925 5.925 0 0 1 1.078-.36c.422-.104.872-.202 1.35-.293a16.163 16.163 0 0 1 2.942-.275c.138-.253.252-.533.343-.843.091-.31.137-.625.137-.946 0-.962-.32-1.656-.958-2.08-.639-.424-1.505-.636-2.6-.636-.661 0-1.323.051-1.984.155-.661.103-1.3.246-1.916.43-.615.183-1.191.395-1.727.636a6.04 6.04 0 0 0-1.351.808 3.187 3.187 0 0 0-.838 1.014c-.194.378-.291.831-.291 1.358v10.317c0 .573.074 1.037.222 1.393.148.355.36.636.633.842.274.206.61.344 1.01.413.398.069.849.103 1.35.103ZM71.063 25c2.69 0 4.777-.447 6.26-1.341.456-.275.85-.602 1.18-.98.33-.378.496-.866.496-1.462v-7.703c0-1.077-.194-2.011-.582-2.802a5.191 5.191 0 0 0-1.659-1.96c-.718-.516-1.585-.9-2.6-1.152-1.014-.252-2.137-.379-3.369-.379-.798 0-1.648.058-2.548.172-.901.115-1.682.298-2.344.55-.593.253-1.032.557-1.317.912-.285.355-.427.83-.427 1.427 0 .458.102.9.308 1.324.205.424.456.74.752.946a13.4 13.4 0 0 1 2.224-.688 11.576 11.576 0 0 1 2.531-.275c1.095 0 1.933.143 2.514.43.582.286.873.762.873 1.427v.24l-4.482.482c-1.96.206-3.409.733-4.344 1.582-.935.848-1.402 2.063-1.402 3.645 0 .94.188 1.765.564 2.476.376.71.912 1.295 1.608 1.753.695.459 1.528.803 2.497 1.032.97.23 2.058.344 3.267.344Zm0-4.264c-.844 0-1.443-.143-1.796-.43a1.371 1.371 0 0 1-.53-1.118c0-.458.205-.802.615-1.031.41-.23.935-.367 1.574-.413l2.463-.206v2.75c-.228.138-.576.247-1.043.328-.468.08-.896.12-1.283.12Z" fill="currentColor" fill-rule="nonzero"/><path d="M15.137 9.184c.28 3.147-.282 6.155-1.688 9.024-1.272 2.597-3.326 4.696-6.16 6.301-.14.08-.283.16-.428.237V6.257c3.04.094 5.799 1.07 8.276 2.927ZM5.82 6.26v18.45c-.507-.276-.992-.57-1.455-.878V6.38A14.99 14.99 0 0 1 5.82 6.26Zm-2.91.392v16.093A15.5 15.5 0 0 1 2.079 22V6.88c.274-.084.552-.16.832-.228Zm-2.495.859v12.57A13.27 13.27 0 0 1 0 19.467V7.707c.138-.068.277-.133.416-.196Z" fill="#4291E3"/></g></svg>              <div>
+                Nira is a <span class="callout">Data Access Governance</span> system that proactively protects company documents from unauthorized access.
+              </div>
+            </div>
+            <div class="copyright">&copy; 2026, Nira. All rights reserved.</div>
+
+            <nav class="site-footer__menu standard" aria-label="More information about Nira"><ul class="menu-items"> <li id="menu-item-4333" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4333"><a href="https://nira.com/about/">About</a></li>
+<li id="menu-item-4327" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-4327"><a href="https://nira.com/blog/">Blog</a></li>
+<li id="menu-item-9923" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9923"><a href="https://nira.com/security/">Security</a></li>
+ </ul></nav><nav class="site-footer__menu secondary standard" aria-label="Nira&#039;s policies and terms"><ul class="menu-items"> <li id="menu-item-10176" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10176"><a href="https://nira.com/privacy/">Privacy Policy</a></li>
+<li id="menu-item-10177" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10177"><a href="https://nira.com/terms-of-service/">Terms of Service</a></li>
+ </ul></nav>          </div>
+        </div>
+      </footer>
+
+    <dialog class="modal-quote dialog-modal request-demo-modal" aria-labelledby="dialog-title">
+  <div class="bin">
+    <div class="column-1">
+            <div
+        class="modal-form-container"
+              >
+        <h2 class="modal-heading" id="dialog-title">Let&rsquo;s book your demo&hellip;</h2>
+                
+         <script src="https://lp.dropboxbusiness.com/js/forms2/js/forms2.min.js"></script>
+		 <div class="form-head">
+         <form class="hubspot-request-demo-form hs-form modal-form" id="mktoForm_23992"></form>
+		 </div>
+         <script>
+            MktoForms2.loadForm("https://lp.dropboxbusiness.com", "077-ZJT-858", 23992);
+			MktoForms2.whenReady(function(form){
+
+var formEl = document.querySelector("#mktoForm_23992");
+var rows = formEl.querySelectorAll(".mktoFormRow");
+
+formEl.style.width = "auto";
+formEl.style.fontSize = "16px";
+formEl.style.fontFamily = "var(--font-stack)";
+
+var inputs = formEl.querySelectorAll("input.mktoField");
+inputs.forEach(function(input){
+input.style.width = "100%";
+});
+
+if(rows.length >= 5){
+
+var firstRow = rows[0];
+var secondRow = rows[1];
+var thirdRow = rows[2];
+var fourthRow = rows[3];
+var fifthRow = rows[4];
+
+var fs2 = document.createElement("fieldset");
+fs2.className = "form-columns-2";
+formEl.insertBefore(fs2, formEl.firstChild);
+fs2.appendChild(secondRow);
+fs2.appendChild(thirdRow);
+fs2.style.alignItems = "flex-start";
+
+var fs1 = document.createElement("fieldset");
+fs1.className = "form-columns-1";
+formEl.insertBefore(fs1, fs2.nextSibling);
+fs1.appendChild(firstRow);
+
+var fs3 = document.createElement("fieldset");
+fs3.className = "form-columns-2";
+fs3.appendChild(fourthRow);
+fs3.appendChild(fifthRow);
+formEl.insertBefore(fs3, fs1.nextSibling);
+fs3.style.alignItems = "flex-start";
+
+}
+
+var emailInput = document.querySelector("#mktoForm_23992 input.mktoEmailField");
+if(emailInput){
+emailInput.style.width = "100%";
+}
+
+var selectEl = document.querySelector("#Company_size__c");
+if(selectEl){
+selectEl.style.width = "100%";
+}
+
+var country = document.querySelector("#Country");
+if(country){
+country.style.width = "100%";
+}
+
+var textarea = document.querySelector("#Webform_Comments__c");
+if(textarea){
+textarea.style.width = "100%";
+}
+ var elems = document.querySelectorAll(".dummyClasstoCheck");
+    elems.forEach(function(el){
+        el.style.display = "block";
+    });
+	setTimeout(function(){
+
+    var rows = document.querySelectorAll("#mktoForm_23992 .mktoFormRow");
+
+    rows.forEach(function(row, index){
+
+        // skip 8th div (index 7)
+        if(index === 7){
+            return;
+        }
+
+        if(row.innerText.trim() === ""){
+            row.remove();
+        }
+
+    });
+
+}, 300);
+ var selectors = [
+        "#FirstName",
+        "#LastName",
+        "#Email",
+        "#Company",
+        "#Company_size__c",
+        "#Country"
+    ];
+
+    selectors.forEach(function(selector){
+
+        var field = document.querySelector("#mktoForm_23992 " + selector);
+
+        if(field){
+
+
+
+            field.addEventListener("blur", function(){
+
+                if(!field.value || !field.value.trim()){
+                    field.classList.add("invalid","error");
+                } else {
+                    field.classList.remove("invalid","error");
+                }
+
+            });
+
+
+
+            field.addEventListener("input", function(){
+                if(field.value.trim()){
+                    field.classList.remove("invalid","error");
+                }
+            });
+
+        }
+
+    });
+});
+	
+     </script>
+		<style>
+      #ValidMsgFirstName,#ValidMsgLastName, 
+      #ValidMsgEmail,#ValidMsgCompany,
+      #ValidMsgCompany_size__c,#ValidMsgCountry
+     {
+      height: 0;
+     }
+    .mktoAsterix{
+      display:none;
+    }
+  .mktoButtonRow{
+    display: flex;
+    justify-content: center;
+  }
+.mktoButtonWrap{
+margin-left: 0 !important;
+}
+.mktoButton{
+    --button-focus-outline-offset: -10px;
+    --button-focus-outline-width: medium;
+    --focus-outline-color: var(--white);
+    position: relative;
+    padding: 0 30px !important;
+    height: 54px;
+    color: var(--button);
+    font-size: 18px !important;
+    font-weight: var(--semibold);
+    border-radius: 6px;
+    background: var(--button-bg);
+    transition: all .15s linear, outline 0s linear, outline-offset 0s linear;
+	background-image: none !important;
+	background-color: var(--button-bg) !important;
+}
+.mktoFieldWrap span {
+    white-space: normal !important;
+    word-break: break-word;
+}
+.mktoHtmlText{
+width:100% !important;
+}
+#LblsoftOptIn{
+width:100% !important;
+}
+#softOptIn{
+  height: 18px;
+  width: 18px;
+  margin: 0;
+}
+</style>
+        
+      </div>
+    </div>
+    <div class="column-2">
+      
+<div class="quote type-mono-white"
+    
+  >
+      <div class="quote__quote">Every company that uses Google Workspace should be using Nira.</div>
+      <div class="quote__bottom">
+      <img class="quote__avatar" src="https://nira.com/wp-content/uploads/2022/04/bryan-wise.png" width="70" height="70" alt="Bryan Wise" />
+      <div class="quote__nameTitle">
+        <div class="quote__name"><span class="quote__name--text">Bryan Wise</span>,</div>
+        <div class="quote__title">Former VP of IT at GitLab</div>
+      </div>
+    </div>
+  </div>
+<div class="logo-block type-mono-white condensed align-left">
+      <h3 class="logo-block__heading">
+      Incredible companies use <strong>Nira</strong>    </h3>
+    <div class="logo-block__logos" style="opacity:1;">
+                <img class="logo-block__logo mono-white gitlab" src="https://nira.com/wp-content/uploads/2022/11/gitlab-white.png" alt="GitLab" width="112" height="24" />
+                <img class="logo-block__logo mono-white hackerone" src="https://nira.com/wp-content/uploads/2022/04/hackerone-white.png" alt="" width="119" height="25" />
+                <img class="logo-block__logo mono-white essence" src="https://nira.com/wp-content/uploads/2022/04/essence-white.png" alt="" width="113" height="18" />
+                <img class="logo-block__logo mono-white RapidSOS" src="https://nira.com/wp-content/uploads/2024/01/rapidSOS-white-small.png" alt="RapidSOS" width="142" height="34" />
+                <img class="logo-block__logo mono-white Ad Hoc" src="https://nira.com/wp-content/uploads/2022/04/adhoc-white.png" alt="Ad Hoc" width="123" height="24" />
+                <img class="logo-block__logo mono-white Survey Monkey" src="https://nira.com/wp-content/uploads/2024/04/surveymonkey-white-small.png" alt="Survey Monkey" width="140.5" height="21" />
+      </div>
+</div>    </div>
+  </div>
+  <button class="dialog-exit dialog-close-button" type="button" aria-label="Close this window">
+    <i data-css-icon="cross"></i>
+  </button>
+</dialog><div class="essb_links essb_displayed_sidebar essb_share essb_sidebar_transition essb_sidebar_transition_slide essb_sidebar_location_middle essb_template_round-retina essb_1025371285 essb_mobile_hidden print-no" id="essb_displayed_sidebar_1025371285" data-essb-postid="253" data-essb-position="sidebar" data-essb-button-style="icon" data-essb-template="round-retina" data-essb-counter-pos="hidden" data-essb-url="https://nira.com/g-suite-history/" data-essb-fullurl="https://nira.com/g-suite-history/" data-essb-instance="1025371285"><ul class="essb_links_list essb_force_hide_name essb_force_hide"><li class="essb_item essb_link_twitter nolightbox essb_link_twitter_x essb_link_svg_icon"> <a href="#" title="Share on Twitter" onclick="essb.window(&#39;https://twitter.com/intent/tweet?text=How%20Google%20Moved%20Beyond%20Search%20to%20Reinvent%20Productivity%20with%20G%20Suite&amp;url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&amp;counturl=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&#39;,&#39;twitter&#39;,&#39;1025371285&#39;); return false;" target="_blank" rel="noreferrer noopener nofollow" class="nolightbox essb-s-c-twitter essb-s-bgh-twitter essb-s-ch-light essb-s-c-network essb-s-bgh-network" ><span class="essb_icon essb_icon_twitter_x"><svg class="essb-svg-icon essb-svg-icon-twitter_x" aria-hidden="true" role="img" focusable="false" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></span><span class="essb_network_name essb_noname"></span></a></li><li class="essb_item essb_link_buffer nolightbox essb_link_svg_icon"> <a href="https://bufferapp.com/add?url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&text=How+Google+Moved+Beyond+Search+to+Reinvent+Productivity+with+G+Suite&via=&picture=&count=horizontal&source=button" title="Share on Buffer" onclick="essb.window(&#39;https://bufferapp.com/add?url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&text=How+Google+Moved+Beyond+Search+to+Reinvent+Productivity+with+G+Suite&via=&picture=&count=horizontal&source=button&#39;,&#39;buffer&#39;,&#39;1025371285&#39;); return false;" target="_blank" rel="noreferrer noopener nofollow" class="nolightbox essb-s-c-buffer essb-s-bgh-buffer essb-s-ch-light essb-s-c-network essb-s-bgh-network" ><span class="essb_icon essb_icon_buffer"><svg class="essb-svg-icon essb-svg-icon-buffer" aria-hidden="true" role="img" focusable="false" width="32" height="32" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M31.438 24.313c-0.063-0.063-0.188-0.125-0.25-0.188-0.813-0.375-1.688-0.75-2.5-1.125-0.688-0.375-1.438-0.375-2.188 0-3.125 1.438-6.25 2.938-9.375 4.375-0.75 0.313-1.5 0.375-2.188 0-3.125-1.438-6.313-2.938-9.438-4.375-0.75-0.375-1.5-0.375-2.25 0s-1.563 0.75-2.313 1.063c-0.25 0.125-0.625 0.25-0.625 0.625 0 0.313 0.375 0.375 0.625 0.5 4.625 2.188 9.25 4.375 13.938 6.5 0.75 0.375 1.5 0.375 2.188 0.063 4.688-2.188 9.375-4.375 14.063-6.563 0.125-0.063 0.25-0.125 0.313-0.188 0.313-0.188 0.313-0.5 0-0.688zM0.5 7.688c0.125 0.063 0.313 0.188 0.438 0.25 4.688 2.125 9.313 4.313 13.938 6.5 0.75 0.313 1.5 0.313 2.25 0 4.625-2.188 9.313-4.375 13.938-6.5 0.125-0.125 0.313-0.188 0.438-0.313 0.25-0.125 0.25-0.375 0-0.563-0.125-0.125-0.313-0.188-0.438-0.313-4.625-2.125-9.25-4.313-13.875-6.438-0.813-0.375-1.563-0.375-2.375 0-4.625 2.125-9.25 4.313-13.875 6.5-0.188 0.063-0.313 0.125-0.438 0.188-0.25 0.188-0.25 0.5 0 0.688zM31.438 15.688c-0.063-0.063-0.188-0.125-0.25-0.188-0.813-0.375-1.688-0.75-2.5-1.125-0.688-0.375-1.438-0.375-2.188 0-3.125 1.438-6.25 2.938-9.375 4.375-0.75 0.313-1.5 0.313-2.188 0-3.125-1.438-6.313-2.938-9.438-4.375-0.75-0.375-1.5-0.375-2.25 0s-1.563 0.75-2.313 1.063c-0.25 0.125-0.625 0.25-0.625 0.563 0 0.375 0.375 0.438 0.625 0.563 4.625 2.188 9.25 4.375 13.938 6.5 0.75 0.375 1.5 0.375 2.188 0.063 4.688-2.188 9.375-4.375 14.063-6.563 0.125-0.063 0.25-0.125 0.313-0.188 0.313-0.188 0.313-0.5 0-0.688z" /></svg></span><span class="essb_network_name essb_noname"></span></a></li><li class="essb_item essb_link_linkedin nolightbox essb_link_svg_icon"> <a href="https://www.linkedin.com/shareArticle?mini=true&amp;ro=true&amp;trk=EasySocialShareButtons&amp;title=How+Google+Moved+Beyond+Search+to+Reinvent+Productivity+with+G+Suite&amp;url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F" title="Share on LinkedIn" onclick="essb.window(&#39;https://www.linkedin.com/shareArticle?mini=true&amp;ro=true&amp;trk=EasySocialShareButtons&amp;title=How+Google+Moved+Beyond+Search+to+Reinvent+Productivity+with+G+Suite&amp;url=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&#39;,&#39;linkedin&#39;,&#39;1025371285&#39;); return false;" target="_blank" rel="noreferrer noopener nofollow" class="nolightbox essb-s-c-linkedin essb-s-bgh-linkedin essb-s-ch-light essb-s-c-network essb-s-bgh-network" ><span class="essb_icon essb_icon_linkedin"><svg class="essb-svg-icon essb-svg-icon-linkedin" aria-hidden="true" role="img" focusable="false" width="32" height="32" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M23.938 16.375c-0.438-0.5-1.188-0.75-2.25-0.75-1.375 0-2.313 0.438-2.875 1.188-0.563 0.813-0.813 1.938-0.813 3.375v10.938c0 0.188-0.063 0.375-0.25 0.563-0.125 0.125-0.375 0.25-0.563 0.25h-5.75c-0.188 0-0.375-0.125-0.563-0.25-0.125-0.188-0.25-0.375-0.25-0.563v-20.188c0-0.188 0.125-0.375 0.25-0.563 0.188-0.125 0.375-0.25 0.563-0.25h5.563c0.188 0 0.375 0.063 0.5 0.125s0.188 0.25 0.25 0.438c0 0.188 0.063 0.375 0.063 0.438s0 0.25 0 0.5c1.438-1.375 3.375-2 5.688-2 2.688 0 4.75 0.625 6.25 1.938 1.5 1.375 2.25 3.313 2.25 5.938v13.625c0 0.188-0.063 0.375-0.25 0.563-0.125 0.125-0.375 0.25-0.563 0.25h-5.875c-0.188 0-0.375-0.125-0.563-0.25-0.125-0.188-0.25-0.375-0.25-0.563v-12.313c0-1.063-0.188-1.875-0.563-2.438zM6.625 6.688c-0.75 0.75-1.688 1.125-2.75 1.125s-2-0.375-2.75-1.125c-0.75-0.75-1.125-1.625-1.125-2.75 0-1.063 0.375-1.938 1.125-2.688s1.688-1.188 2.75-1.188c1.063 0 2 0.438 2.75 1.188s1.125 1.625 1.125 2.688c0 1.125-0.375 2-1.125 2.75zM7.563 10.938v20.188c0 0.188-0.125 0.375-0.25 0.563-0.188 0.125-0.375 0.25-0.563 0.25h-5.75c-0.188 0-0.375-0.125-0.563-0.25-0.125-0.188-0.25-0.375-0.25-0.563v-20.188c0-0.188 0.125-0.375 0.25-0.563 0.188-0.125 0.375-0.25 0.563-0.25h5.75c0.188 0 0.375 0.125 0.563 0.25 0.125 0.188 0.25 0.375 0.25 0.563z"></path></svg></span><span class="essb_network_name essb_noname"></span></a></li><li class="essb_item essb_link_facebook nolightbox essb_link_svg_icon"> <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&t=How+Google+Moved+Beyond+Search+to+Reinvent+Productivity+with+G+Suite" title="Share on Facebook" onclick="essb.window(&#39;https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnira.com%2Fg-suite-history%2F&t=How+Google+Moved+Beyond+Search+to+Reinvent+Productivity+with+G+Suite&#39;,&#39;facebook&#39;,&#39;1025371285&#39;); return false;" target="_blank" rel="noreferrer noopener nofollow" class="nolightbox essb-s-c-facebook essb-s-bgh-facebook essb-s-ch-light essb-s-c-network essb-s-bgh-network" ><span class="essb_icon essb_icon_facebook"><svg class="essb-svg-icon essb-svg-icon-facebook" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg></span><span class="essb_network_name essb_noname"></span></a></li></ul></div><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/nira/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<link rel="stylesheet" href="https://nira.com/wp-content/themes/nira/dist/css/blog.css?v=3.04" type="text/css" media="all" /><script id="ta_main_js-js-extra">
+var thirsty_global_vars = {"home_url":"//nira.com","ajax_url":"https://nira.com/wp-admin/admin-ajax.php","link_fixer_enabled":"","link_prefix":"go","link_prefixes":["recommends","go"],"post_id":"253","enable_record_stats":"yes","enable_js_redirect":"yes","disable_thirstylink_class":"yes"};
+//# sourceURL=ta_main_js-js-extra
+</script>
+<script id="ta_main_js-js" src="https://nira.com/wp-content/plugins/thirstyaffiliates/js/app/ta.js?ver=3.11.1"></script>
+<script id="dialog-polyfill-js" src="https://nira.com/wp-content/themes/nira/src/js/dialog-polyfill.js?ver=1.1"></script>
+<script async data-wp-strategy="async" id="crazy-egg-js" src="https://ce-user-scripts-production.s3.amazonaws.com/ga-debug/index.gzip.js?ver=2"></script>
+<script async data-wp-strategy="async" id="facebook-js" src="https://nira.com/wp-content/themes/nira/src/js/facebook.js?ver=1.2"></script>
+<script async data-wp-strategy="async" id="clickCease-js" src="https://nira.com/wp-content/themes/nira/src/js/clickCease.js?ver=1.0"></script>
+<script async data-wp-strategy="async" id="hubspot-js" src="//js.hs-scripts.com/20483702.js?ver=1.0"></script>
+<script data-wp-strategy="defer" defer id="accordions-js" src="https://nira.com/wp-content/themes/nira/src/js/accordions.js?ver=1.2"></script>
+<script id="bundle-js" src="https://nira.com/wp-content/themes/nira/dist/js/bundle.js?ver=4.1"></script>
+<script id="dropbox-consent-plugin-js-js" src="https://nira.com/wp-content/plugins/dropbox-consent-plugin.js"></script>
+<script id="pinterest-pro-js-js" src="https://nira.com/wp-content/plugins/easy-social-share-buttons3/assets/modules/pinterest-pro.min.js?ver=9.7.1"></script>
+<script id="subscribe-forms-js-js" src="https://nira.com/wp-content/plugins/easy-social-share-buttons3/assets/modules/subscribe-forms.min.js?ver=9.7.1"></script>
+<script id="easy-social-share-buttons-core-js" src="https://nira.com/wp-content/plugins/easy-social-share-buttons3/assets/js/essb-core.min.js?ver=9.7.1"></script>
+<script id="easy-social-share-buttons-core-js-after">
+var essb_settings = {"ajax_url":"https:\/\/nira.com\/wp-admin\/admin-ajax.php","essb3_nonce":"a3c9e3c041","essb3_plugin_url":"https:\/\/nira.com\/wp-content\/plugins\/easy-social-share-buttons3","essb3_stats":false,"essb3_ga":false,"essb3_ga_ntg":false,"blog_url":"https:\/\/nira.com\/","post_id":"253"};
+//# sourceURL=easy-social-share-buttons-core-js-after
+</script>
+<script type="text/plain" data-consent="PerformanceFunctionality" id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/f729f1586146de091256f3ea4/ce890a9ed7f35c87eed0fe661.js");</script><script type="text/javascript"></script><script type="text/javascript" async="async"> _linkedin_partner_id = "3420188"; window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []; window._linkedin_data_partner_ids.push(_linkedin_partner_id); </script>
+<script type="text/plain" data-consent="SocialMediaAdvertising" async="async"> (function(l) { if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])}; window.lintrk.q=[]} var s = document.getElementsByTagName("script")[0]; var b = document.createElement("script"); b.type = "text/javascript";b.async = true; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js"; s.parentNode.insertBefore(b, s);})(window.lintrk); </script>
+    </html>

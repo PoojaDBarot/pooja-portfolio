@@ -3483,12 +3483,13 @@ h3 { letter-spacing: -0.005em; }
 .is-inner .logo-chip:hover img { filter: none; opacity: 1; }
 
 /* Languages */
-.is-inner .pill-list li {
+.is-inner #languages .pill-list li {
   font-size: clamp(1.1rem, 2.4vw, 1.6rem);
   padding: 0.6rem 1.4rem;
-  border-radius: 999px;
   background: #fff;
 }
+
+.is-inner .pill-list li { border-radius: 999px; }
 
 /* About */
 .stat-band {
@@ -3537,3 +3538,12 @@ h3 { letter-spacing: -0.005em; }
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   margin-bottom: 1rem;
 }
+
+/* Pills inside navy bands: glass, not white (white text on white was invisible) */
+.is-inner .band-dark .pill-list li {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.is-inner .band-dark .pill-list { gap: 0.6rem; }

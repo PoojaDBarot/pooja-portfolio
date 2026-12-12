@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="styles.css?v=59" />
 </head>
-<body>
+<body class="is-inner">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -50,7 +50,14 @@
       </div>
     </section>
 
-    <section class="section">
+    <nav class="subnav" aria-label="On this page">
+      <div class="container subnav-inner">
+        <span class="subnav-title">Tools</span>
+        <ul><li><a href="#toolbelt">Stack</a></li><li><a href="#ai">AI</a></li><li><a href="#analytics">Analytics</a></li><li><a href="#crm">CRM</a></li><li><a href="#ops">Operations</a></li><li><a href="#marketing">Marketing</a></li></ul>
+      </div>
+    </nav>
+
+    <section class="section" id="toolbelt">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">The Toolbelt</span>
@@ -83,9 +90,13 @@
           <li class="logo-chip"><img src="assets/logos/tools/microsoft-office.jpg" alt="Microsoft Office" loading="lazy" /></li>
         </ul>
 
-        <div class="toolbelt">
-          <div class="tool-category reveal">
-            <h3>AI &amp; Automation</h3>
+      </div>
+    </section>
+
+    <section class="section band-grey" id="ai">
+      <div class="container">
+        <p class="kicker reveal"><span class="kicker-label">01</span></p>
+        <h2 class="reveal">AI &amp; Automation</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><span class="tool-mono">n8n</span></div>
@@ -123,10 +134,13 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>Analytics &amp; BI</h3>
+    <section class="section" id="analytics">
+      <div class="container">
+        <p class="kicker reveal"><span class="kicker-label">02</span></p>
+        <h2 class="reveal">Analytics &amp; BI</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><span class="tool-mono">XL</span></div>
@@ -164,10 +178,13 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>CRM &amp; Outreach</h3>
+    <section class="section band-grey" id="crm">
+      <div class="container">
+        <p class="kicker reveal"><span class="kicker-label">03</span></p>
+        <h2 class="reveal">CRM &amp; Outreach</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><img src="assets/logos/tools/apollo.png" alt="" loading="lazy" /><img src="assets/logos/tools/lemlist.webp" alt="" loading="lazy" /></div>
@@ -177,10 +194,13 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>Project &amp; Operations</h3>
+    <section class="section" id="ops">
+      <div class="container">
+        <p class="kicker reveal"><span class="kicker-label">04</span></p>
+        <h2 class="reveal">Project &amp; Operations</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><img src="assets/logos/tools/airtable.png" alt="" loading="lazy" /><img src="assets/logos/tools/wrike.png" alt="" loading="lazy" /></div>
@@ -204,10 +224,13 @@
                 </div>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <div class="tool-category reveal">
-            <h3>Marketing &amp; Content</h3>
+    <section class="section band-grey" id="marketing">
+      <div class="container">
+        <p class="kicker reveal"><span class="kicker-label">05</span></p>
+        <h2 class="reveal">Marketing &amp; Content</h2>
             <div class="tools-grid">
               <div class="tool-card">
                 <div class="tool-logos" aria-hidden="true"><img src="assets/logos/tools/meta.png" alt="" loading="lazy" /><img src="assets/logos/tools/google-ads.jpg" alt="" loading="lazy" /></div>
@@ -238,11 +261,9 @@
                 </div>
               </div>
             </div>
-          </div>
-
-        </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer site-footer--directory">
@@ -283,6 +304,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

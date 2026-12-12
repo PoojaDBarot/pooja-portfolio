@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="styles.css?v=59" />
 </head>
-<body>
+<body class="is-inner">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -50,11 +50,19 @@
       </div>
     </section>
 
-    <section class="section">
+    <nav class="subnav" aria-label="On this page">
+      <div class="container subnav-inner">
+        <span class="subnav-title">Projects</span>
+        <ul><li><a href="#work">Selected work</a></li><li><a href="#claude-code">Builds</a></li><li><a href="#pdfs">Case study PDFs</a></li></ul>
+      </div>
+    </nav>
+
+    <section class="section band-grey" id="work">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">Selected Work</span>
         </p>
+        <h2 class="reveal">Five projects. Each one started with a question.</h2>
         <p class="lede reveal">
           Every project here started with a question: where's the pipeline leaking, which
           market is worth entering, is the spend actually working. Each one opens with that question
@@ -129,7 +137,7 @@
         </ol>
       </div>
     </section>
-    <section class="section" id="claude-code">
+    <section class="section band-dark" id="claude-code">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">AI Agents &amp; Automation</span>
@@ -198,7 +206,7 @@
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section" id="pdfs">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">Case Study PDFs</span>
@@ -275,6 +283,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

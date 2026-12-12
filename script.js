@@ -160,3 +160,24 @@ document.addEventListener("click", (event) => {
   const trackedEvent = link && getEventForLink(link);
   if (trackedEvent) trackEvent(...trackedEvent);
 });
+
+// Highlight the in-page nav link for the section currently in view
+const subnavLinks = document.querySelectorAll(".subnav a[href^='#']");
+if (subnavLinks.length && "IntersectionObserver" in window) {
+  const linkById = new Map();
+  subnavLinks.forEach((link) => linkById.set(link.getAttribute("href").slice(1), link));
+  const subnavObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        subnavLinks.forEach((link) => link.removeAttribute("aria-current"));
+        linkById.get(entry.target.id)?.setAttribute("aria-current", "true");
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" },
+  );
+  linkById.forEach((_link, id) => {
+    const section = document.getElementById(id);
+    if (section) subnavObserver.observe(section);
+  });
+}

@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="styles.css?v=59" />
 </head>
-<body>
+<body class="is-inner">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -50,7 +50,14 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="agents">
+    <nav class="subnav" aria-label="On this page">
+      <div class="container subnav-inner">
+        <span class="subnav-title">Skills</span>
+        <ul><li><a href="#agents">Builds</a></li><li><a href="#competencies">Competencies</a></li><li><a href="#languages">Languages</a></li></ul>
+      </div>
+    </nav>
+
+    <section class="section band-dark" id="agents">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">AI Agents &amp; Automation</span>
@@ -82,18 +89,20 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="competencies">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">Core Competencies</span>
         </p>
+        <h2 class="reveal">Five areas. Each one leads with a result.</h2>
         <p class="lede reveal">
-          Five areas, each leading with a result it produced. The skills underneath are how
-          I got there.
+          The skills underneath each number are how I got there.
         </p>
 
         <ul class="domain-grid">
-          <li class="domain-card reveal">
+          <li class="domain-card domain-card--marketing reveal">
+            <div class="domain-photo"><img src="assets/stock/cap-marketing.webp" alt="Creator filming a live video on a phone" loading="lazy" /></div>
+            <div class="domain-body">
             <h3 class="domain-eyebrow">01 · Marketing</h3>
             <p class="proof-figure">$120K</p>
             <p class="proof-caption">profit at a 60% margin on AB InBev's Echoes of Earth festival activation.</p>
@@ -107,9 +116,12 @@
               <li>Google Ads &amp; LinkedIn Ads</li>
             </ul>
             <a class="proof-link" href="project-festival.html">See the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </li>
 
-          <li class="domain-card reveal">
+          <li class="domain-card domain-card--operations reveal">
+            <div class="domain-photo"><img src="assets/stock/cap-operations.webp" alt="Team mapping a workflow with sticky notes" loading="lazy" /></div>
+            <div class="domain-body">
             <h3 class="domain-eyebrow">02 · Business Operations</h3>
             <p class="proof-figure">20&ndash;25%</p>
             <p class="proof-caption">lead-leakage gap closed at EuropeLab by redesigning the CRM onboarding workflow.</p>
@@ -123,9 +135,12 @@
               <li>SOC 2, ISO &amp; HIPAA compliance coordination</li>
             </ul>
             <a class="proof-link" href="project-europelab.html">See the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </li>
 
-          <li class="domain-card reveal">
+          <li class="domain-card domain-card--strategy reveal">
+            <div class="domain-photo"><img src="assets/stock/cap-strategy.webp" alt="A white chess knight standing over fallen pieces" loading="lazy" /></div>
+            <div class="domain-body">
             <h3 class="domain-eyebrow">03 · Strategy &amp; Consulting</h3>
             <p class="proof-figure">$100K+</p>
             <p class="proof-caption">sales pipeline built during Hexafort's go-to-market expansion.</p>
@@ -138,9 +153,12 @@
               <li>Stakeholder interviews &amp; synthesis</li>
             </ul>
             <a class="proof-link" href="project-hexafort.html">See the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </li>
 
-          <li class="domain-card reveal">
+          <li class="domain-card domain-card--analytics reveal">
+            <div class="domain-photo"><img src="assets/stock/cap-analytics.webp" alt="Analytics dashboards on a screen" loading="lazy" /></div>
+            <div class="domain-body">
             <h3 class="domain-eyebrow">04 · Analytics &amp; Data</h3>
             <p class="proof-figure">30%</p>
             <p class="proof-caption">lift in segmentation precision from dashboards built from scratch at Hexafort.</p>
@@ -154,9 +172,12 @@
               <li>Statistical analysis in SPSS</li>
             </ul>
             <a class="proof-link" href="project-hexafort.html">See the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </li>
 
-          <li class="domain-card reveal">
+          <li class="domain-card domain-card--ai reveal">
+            <div class="domain-photo"><img src="assets/stock/cap-ai.webp" alt="Glowing blue lines forming a human head" loading="lazy" /></div>
+            <div class="domain-body">
             <h3 class="domain-eyebrow">05 · AI &amp; Automation</h3>
             <p class="proof-figure">4</p>
             <p class="proof-caption">AI certifications, plus this site, built end to end with Claude and n8n.</p>
@@ -167,17 +188,19 @@
               <li>Workflow automation in n8n</li>
             </ul>
             <a class="proof-link" href="project-automation.html">See the case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </li>
         </ul>
         <a class="cta-pill reveal" href="tools.html">See the tools I use in practice &rarr;</a>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt" id="languages">
       <div class="container">
         <p class="kicker reveal">
           <span class="kicker-label">Languages</span>
         </p>
+        <h2 class="reveal">Four languages, one conversation at a time.</h2>
         <ul class="pill-list reveal">
           <li>Gujarati</li>
           <li>Hindi</li>
@@ -226,6 +249,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

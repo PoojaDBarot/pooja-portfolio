@@ -18,7 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=44" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Space+Grotesk:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=47" />
 </head>
 <body class="is-home">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -74,36 +75,55 @@
       </div>
     </section>
 
-    <section class="section section-dark">
-      <div class="container">
-        <p class="kicker reveal">
-          <span class="kicker-label">Key Results</span>
-        </p>
-        <p class="lede reveal">
-          Four years across marketing, strategy, and consulting roles taught me one thing: the job is
-          always analysis first. Why did the campaign underperform? Where is the pipeline leaking?
-          Which market is actually worth entering? Most recently, I consulted for EuropeLab and
-          Hexafort Inc., building GTM strategy and closing CRM gaps. Available to start
-          immediately, authorized to work without employer sponsorship through mid-2029
-          (F-1 OPT with STEM extension).
-        </p>
-
-        <dl class="stat-grid">
-          <div class="stat reveal">
+    <section class="section results" id="results">
+      <div class="results-bg" aria-hidden="true"></div>
+      <div class="container results-inner">
+        <div class="results-copy">
+          <p class="kicker reveal">
+            <span class="kicker-label">Key Results</span>
+          </p>
+          <h2 class="results-title reveal">Analysis first.<br />Results second.</h2>
+          <p class="lede reveal">
+            Four years across marketing, strategy, and consulting roles taught me one thing: the job is
+            always analysis first. Why did the campaign underperform? Where is the pipeline leaking?
+            Which market is actually worth entering? Most recently, I consulted for EuropeLab and
+            Hexafort Inc., building GTM strategy and closing CRM gaps. Available to start
+            immediately, authorized to work without employer sponsorship through mid-2029
+            (F-1 OPT with STEM extension).
+          </p>
+        </div>
+        <dl class="results-grid">
+          <div class="result reveal" style="--pct: 25">
+            <svg class="result-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="ring-track" cx="60" cy="60" r="52"/>
+              <circle class="ring-fill" cx="60" cy="60" r="52" pathLength="100"/>
+            </svg>
             <dt>Lead leakage closed</dt>
-            <dd>20&ndash;25%</dd>
+            <dd class="result-figure">20&ndash;25%</dd>
           </div>
-          <div class="stat reveal">
+          <div class="result reveal" style="--pct: 30">
+            <svg class="result-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="ring-track" cx="60" cy="60" r="52"/>
+              <circle class="ring-fill" cx="60" cy="60" r="52" pathLength="100"/>
+            </svg>
             <dt>Segmentation precision gain</dt>
-            <dd>30%</dd>
+            <dd class="result-figure">30%</dd>
           </div>
-          <div class="stat reveal">
+          <div class="result reveal" style="--pct: 25">
+            <svg class="result-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="ring-track" cx="60" cy="60" r="52"/>
+              <circle class="ring-fill" cx="60" cy="60" r="52" pathLength="100"/>
+            </svg>
             <dt>Operational efficiency gain</dt>
-            <dd>25%</dd>
+            <dd class="result-figure">25%</dd>
           </div>
-          <div class="stat reveal">
+          <div class="result reveal" style="--pct: 60">
+            <svg class="result-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="ring-track" cx="60" cy="60" r="52"/>
+              <circle class="ring-fill" cx="60" cy="60" r="52" pathLength="100"/>
+            </svg>
             <dt>Campaign gross margins</dt>
-            <dd>60%</dd>
+            <dd class="result-figure">60%</dd>
           </div>
         </dl>
       </div>
@@ -123,16 +143,8 @@
           <li class="capability cap-marketing reveal">
             <a class="capability-link" href="project-festival.html">
               <div class="cap-visual">
-            <svg class="viz" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-              <line class="viz-axis" x1="30" y1="152" x2="290" y2="152"/>
-              <rect class="viz-bar b1" x="52" y="102" width="34" height="50" rx="7"/>
-              <rect class="viz-bar b2" x="102" y="77" width="34" height="75" rx="7"/>
-              <rect class="viz-bar b3" x="152" y="52" width="34" height="100" rx="7"/>
-              <rect class="viz-bar b4" x="202" y="27" width="34" height="125" rx="7"/>
-              <path class="viz-trend" pathLength="1" d="M69 90 L119 64 L169 40 L219 14"/>
-              <circle class="viz-ping" cx="219" cy="14" r="6"/>
-              <g class="viz-bubble"><rect x="238" y="22" width="56" height="34" rx="10"/><path d="M250 56 l-2 12 l14 -12z"/><circle cx="254" cy="39" r="3"/><circle cx="266" cy="39" r="3"/><circle cx="278" cy="39" r="3"/></g>
-            </svg>
+                <img src="assets/stock/cap-marketing.webp" alt="Creator filming a live video on a phone" loading="lazy" />
+                <span class="cap-chip">60% gross margin</span>
               </div>
               <div class="cap-body">
                 <span class="cap-num" aria-hidden="true">01</span>
@@ -145,13 +157,8 @@
           <li class="capability cap-operations reveal">
             <a class="capability-link" href="project-asu.html">
               <div class="cap-visual">
-            <svg class="viz" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-              <line class="viz-flow" x1="96" y1="90" x2="126" y2="90"/>
-              <line class="viz-flow" x1="196" y1="90" x2="226" y2="90"/>
-              <g class="viz-node n1"><rect x="24" y="60" width="72" height="60" rx="12"/><line x1="38" y1="78" x2="76" y2="78"/><line x1="38" y1="90" x2="64" y2="90"/><path class="viz-check" d="M40 106 l7 7 l14 -14"/></g>
-              <g class="viz-node n2"><rect x="124" y="60" width="72" height="60" rx="12"/><line x1="138" y1="78" x2="176" y2="78"/><line x1="138" y1="90" x2="164" y2="90"/><path class="viz-check" d="M140 106 l7 7 l14 -14"/></g>
-              <g class="viz-node n3"><rect x="224" y="60" width="72" height="60" rx="12"/><line x1="238" y1="78" x2="276" y2="78"/><line x1="238" y1="90" x2="264" y2="90"/><path class="viz-check" d="M240 106 l7 7 l14 -14"/></g>
-            </svg>
+                <img src="assets/stock/cap-operations.webp" alt="Team mapping a workflow with sticky notes" loading="lazy" />
+                <span class="cap-chip">25% efficiency gain</span>
               </div>
               <div class="cap-body">
                 <span class="cap-num" aria-hidden="true">02</span>
@@ -164,14 +171,8 @@
           <li class="capability cap-strategy reveal">
             <a class="capability-link" href="project-hexafort.html">
               <div class="cap-visual">
-            <svg class="viz" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-              <circle class="viz-ring r-out" cx="160" cy="90" r="62"/>
-              <circle class="viz-ring" cx="160" cy="90" r="62"/>
-              <circle class="viz-ring thin" cx="160" cy="90" r="44"/>
-              <g class="viz-ticks"><line x1="160" y1="22" x2="160" y2="34"/><line x1="160" y1="146" x2="160" y2="158"/><line x1="92" y1="90" x2="104" y2="90"/><line x1="216" y1="90" x2="228" y2="90"/></g>
-              <g class="viz-needle"><polygon class="needle-hot" points="160,46 150,90 170,90"/><polygon class="needle-cold" points="160,134 150,90 170,90"/></g>
-              <circle class="viz-hub" cx="160" cy="90" r="6"/>
-            </svg>
+                <img src="assets/stock/cap-strategy.webp" alt="A white chess knight standing over fallen pieces" loading="lazy" />
+                <span class="cap-chip">5+ markets compared</span>
               </div>
               <div class="cap-body">
                 <span class="cap-num" aria-hidden="true">03</span>
@@ -184,16 +185,8 @@
           <li class="capability cap-analytics reveal">
             <a class="capability-link" href="project-europelab.html">
               <div class="cap-visual">
-            <svg class="viz" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
-              <circle class="viz-donut-bg" cx="88" cy="90" r="40"/>
-              <circle class="viz-donut d1" cx="88" cy="90" r="40" pathLength="100"/>
-              <circle class="viz-donut d2" cx="88" cy="90" r="40" pathLength="100"/>
-              <text class="viz-pct" x="88" y="96" text-anchor="middle">30%</text>
-              <path class="viz-area" d="M168 128 L196 104 L224 114 L254 74 L288 52 L288 140 L168 140 Z"/>
-              <path class="viz-line" pathLength="1" d="M168 128 L196 104 L224 114 L254 74 L288 52"/>
-              <circle class="viz-dot" cx="288" cy="52" r="5"/>
-              <line class="viz-axis" x1="168" y1="140" x2="292" y2="140"/>
-            </svg>
+                <img src="assets/stock/cap-analytics.webp" alt="Analytics dashboards on a screen" loading="lazy" />
+                <span class="cap-chip">+30% precision</span>
               </div>
               <div class="cap-body">
                 <span class="cap-num" aria-hidden="true">04</span>
@@ -206,22 +199,8 @@
           <li class="capability cap-ai reveal">
             <a class="capability-link" href="project-automation.html">
               <div class="cap-visual">
-            <svg class="viz" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
-              <g class="viz-links">
-                <line x1="160" y1="150" x2="70" y2="62"/><line x1="160" y1="150" x2="258" y2="58"/>
-                <line x1="160" y1="150" x2="44" y2="176"/><line x1="160" y1="150" x2="282" y2="184"/>
-                <line x1="160" y1="150" x2="100" y2="262"/><line x1="160" y1="150" x2="232" y2="256"/>
-              </g>
-              <circle class="viz-pulse" cx="160" cy="150" r="30"/>
-              <circle class="viz-core" cx="160" cy="150" r="30"/>
-              <path class="viz-spark core-spark" d="M160 134 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4z"/>
-              <circle class="viz-sat s1" cx="70" cy="62" r="13"/><circle class="viz-sat s2" cx="258" cy="58" r="13"/>
-              <circle class="viz-sat s3" cx="44" cy="176" r="13"/><circle class="viz-sat s4" cx="282" cy="184" r="13"/>
-              <circle class="viz-sat s5" cx="100" cy="262" r="13"/><circle class="viz-sat s6" cx="232" cy="256" r="13"/>
-              <path class="viz-spark t1" d="M160 28 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/>
-              <path class="viz-spark t2" d="M300 120 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/>
-              <path class="viz-spark t3" d="M18 112 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/>
-            </svg>
+                <img src="assets/stock/cap-ai.webp" alt="Glowing blue lines forming a human head" loading="lazy" />
+                <span class="cap-chip">Built with n8n</span>
               </div>
               <div class="cap-body">
                 <span class="cap-num" aria-hidden="true">05</span>
@@ -238,41 +217,57 @@
 
     <section class="section tiles-section">
       <div class="container">
-        <h2 class="tiles-heading reveal">Work that moved numbers.</h2>
+        <p class="kicker reveal"><span class="kicker-label">Selected work</span></p>
+        <h2 class="tiles-heading reveal">Three companies.<br />Three very different brands.</h2>
       </div>
       <div class="tile-grid">
-        <article class="tile tile--wide reveal">
+        <article class="tile tile--europelab reveal">
           <div class="tile-copy">
-            <h3 class="tile-headline">EuropeLab</h3>
-            <p class="tile-subhead">Closed 20&ndash;25% of lead leakage with a CRM and outreach pipeline.</p>
+            <img class="tile-logo" src="assets/logos/companies/europelab.png" width="220" height="72" alt="Europelab Private Label Laboratory" />
+            <p class="tile-figure result-figure">20&ndash;25%</p>
+            <h3 class="tile-headline">of leads were leaking after first contact. Closed.</h3>
+            <p class="tile-subhead">A CRM and outreach pipeline for a private-label skincare lab.</p>
             <div class="tile-ctas">
-              <a class="pill pill-primary" href="project-europelab.html">Learn more</a>
-              <a class="pill pill-outline" href="assets/case-studies/europelab-sales-enablement.pdf" target="_blank" rel="noopener">Read the PDF</a>
+              <a class="pill pill-primary" href="project-europelab.html">Read the case</a>
+              <a class="pill pill-outline" href="assets/case-studies/europelab-sales-enablement.pdf" target="_blank" rel="noopener">PDF</a>
             </div>
           </div>
-          <img class="tile-image" src="assets/case-studies/europelab-dashboard.webp" width="1593" height="975" alt="EuropeLab case study dashboard: 20-25% lead leakage closed, +20% conversion, 30% shorter cycle time." loading="lazy" />
+          <div class="tile-stage">
+            <img class="tile-photo" src="assets/stock/tile-europelab.webp" alt="Amber bottles and glassware among green leaves" loading="lazy" />
+            <img class="tile-dash" src="assets/case-studies/europelab-dashboard.webp" width="1593" height="975" alt="EuropeLab case study dashboard: 20-25% lead leakage closed, +20% conversion, 30% shorter cycle time." loading="lazy" />
+          </div>
         </article>
-        <article class="tile tile--dark reveal">
+        <article class="tile tile--hexafort reveal">
           <div class="tile-copy">
-            <h3 class="tile-headline">Hexafort</h3>
-            <p class="tile-subhead">A go-to-market plan for 5+ markets. +30% targeting precision.</p>
+            <img class="tile-logo" src="assets/logos/companies/hexafort.png" width="220" height="220" alt="Hexafort" />
+            <p class="tile-tag">// go-to-market</p>
+            <p class="tile-figure result-figure">+30%</p>
+            <h3 class="tile-headline">targeting precision across 5+ markets.</h3>
             <div class="tile-ctas">
-              <a class="pill pill-primary" href="project-hexafort.html">Learn more</a>
-              <a class="pill pill-outline" href="assets/case-studies/hexafort-positioning.pdf" target="_blank" rel="noopener">Read the PDF</a>
+              <a class="pill pill-primary" href="project-hexafort.html">Read the case</a>
+              <a class="pill pill-outline" href="assets/case-studies/hexafort-positioning.pdf" target="_blank" rel="noopener">PDF</a>
             </div>
           </div>
-          <img class="tile-image" src="assets/case-studies/hexafort-dashboard.webp" width="1616" height="1332" alt="Hexafort case study dashboard: +30% targeting precision, 30% faster onboarding, $100K+ pipeline." loading="lazy" />
+          <div class="tile-stage">
+            <img class="tile-photo" src="assets/stock/tile-hexafort.webp" alt="Lines of code on a dark screen" loading="lazy" />
+            <img class="tile-dash" src="assets/case-studies/hexafort-dashboard.webp" width="1616" height="1332" alt="Hexafort case study dashboard: +30% targeting precision, 30% faster onboarding, $100K+ pipeline." loading="lazy" />
+          </div>
         </article>
-        <article class="tile tile--ice reveal">
+        <article class="tile tile--echoes reveal">
           <div class="tile-copy">
-            <h3 class="tile-headline">Echoes of Earth</h3>
-            <p class="tile-subhead">A festival campaign with 175 creators and a 60% gross margin.</p>
+            <img class="tile-logo" src="assets/logos/companies/barcode.webp" width="640" height="360" alt="Ykone and Barcode Entertainment" />
+            <p class="tile-tag">Barcode &times; AB InBev</p>
+            <p class="tile-figure result-figure">60%</p>
+            <h3 class="tile-headline">gross margin on a festival with 175 creators.</h3>
             <div class="tile-ctas">
-              <a class="pill pill-primary" href="project-festival.html">Learn more</a>
-              <a class="pill pill-outline" href="assets/case-studies/echoes-of-earth-barcode.pdf" target="_blank" rel="noopener">Read the PDF</a>
+              <a class="pill pill-primary" href="project-festival.html">Read the case</a>
+              <a class="pill pill-outline" href="assets/case-studies/echoes-of-earth-barcode.pdf" target="_blank" rel="noopener">PDF</a>
             </div>
           </div>
-          <img class="tile-image" src="assets/case-studies/barcode-dashboard.webp" width="1594" height="963" alt="Echoes of Earth case study dashboard: $120K profit, 60% gross margin, 175 creators." loading="lazy" />
+          <div class="tile-stage">
+            <img class="tile-photo" src="assets/stock/tile-echoes.webp" alt="Festival crowd with hands in the air under stage lights" loading="lazy" />
+            <img class="tile-dash" src="assets/case-studies/barcode-dashboard.webp" width="1594" height="963" alt="Echoes of Earth case study dashboard: $120K profit, 60% gross margin, 175 creators." loading="lazy" />
+          </div>
         </article>
       </div>
     </section>
@@ -380,10 +375,10 @@
           </ul>
         </div>
       </nav>
-      <p class="footer-legal">&copy; 2026 Pooja Barot &middot; Arlington, VA &middot; Open to relocation across the US</p>
+      <p class="footer-legal">&copy; 2026 Pooja Barot &middot; Arlington, VA &middot; Open to relocation across the US &middot; Stock photography via Unsplash</p>
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

@@ -2901,7 +2901,7 @@ h3 { letter-spacing: -0.005em; }
 
 .next-tile.is-visible img { transform: scale(1); }
 .next-tile:hover img { transform: scale(1.07); transition-duration: 0.9s; }
-.next-about img { object-position: 50% 15%; }
+.next-about img { object-position: 50% 35%; }
 .next-done img { object-position: 30% 25%; }
 .next-built img { object-position: 0 0; }
 .next-going img { object-position: 50% 58%; }
@@ -2913,7 +2913,7 @@ h3 { letter-spacing: -0.005em; }
   background: linear-gradient(to top, rgba(0, 0, 60, 0.85), rgba(0, 0, 60, 0.1) 62%), var(--tint, transparent);
 }
 
-.next-about { --tint: rgba(0, 0, 128, 0.18); }
+.next-about { --tint: transparent; }
 .next-done { --tint: rgba(142, 10, 30, 0.3); }
 .next-built { --tint: rgba(0, 0, 128, 0.35); }
 .next-going { --tint: rgba(142, 10, 30, 0.22); }

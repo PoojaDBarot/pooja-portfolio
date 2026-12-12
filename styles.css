@@ -3104,3 +3104,117 @@ h3 { letter-spacing: -0.005em; }
   .connect-photo { min-height: 0; aspect-ratio: 4 / 3; }
   .connect-photo img { object-position: 50% 0; }
 }
+
+/* ===== Inner pages: photo hero, softer cards ===== */
+.page-hero--photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 11vw, 7.5rem) 0 clamp(3rem, 8vw, 5.5rem);
+  border-bottom: 0;
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.page-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-drift 18s ease-out both;
+}
+
+.page-hero--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 70, 0.9) 0%, rgba(0, 0, 100, 0.68) 55%, rgba(0, 0, 110, 0.4) 100%),
+    linear-gradient(0deg, rgba(0, 0, 40, 0.35), transparent 40%);
+}
+
+.page-hero--photo h1 {
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.9rem;
+  max-width: 18ch;
+}
+
+.page-hero--photo p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 56ch;
+}
+
+.page-hero--photo .project-org {
+  color: var(--color-ice);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.page-hero-inner > * {
+  animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.page-hero-inner > *:nth-child(2) { animation-delay: 0.08s; }
+.page-hero-inner > *:nth-child(3) { animation-delay: 0.16s; }
+
+@keyframes hero-drift {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.timeline-item:first-child { border-top: 0; }
+
+.tool-card,
+.domain-card,
+.edu-card,
+.contact-card,
+.pdf-card,
+.agent-card {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 80, 0.04), 0 8px 24px rgba(0, 0, 80, 0.05);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.tool-card:hover,
+.domain-card:hover,
+.edu-card:hover,
+.contact-card:hover,
+.pdf-card:hover,
+.agent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(0, 0, 80, 0.05), 0 18px 40px rgba(0, 0, 80, 0.1);
+}
+
+.about-photo-tile { border-radius: 22px; box-shadow: 0 14px 34px rgba(0, 0, 80, 0.14); }
+
+.contact-cta {
+  border-radius: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-photo,
+  .page-hero-inner > * { animation: none; }
+  .tool-card:hover,
+  .domain-card:hover,
+  .edu-card:hover,
+  .contact-card:hover,
+  .pdf-card:hover,
+  .agent-card:hover { transform: none; }
+}

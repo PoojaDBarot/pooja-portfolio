@@ -3092,3 +3092,15 @@ h3 { letter-spacing: -0.005em; }
 @media (max-width: 760px) {
   .connect-photo img { object-position: 50% 17%; }
 }
+
+.connect-photo img { object-position: 50% 12%; }
+
+@media (max-width: 760px) {
+  .connect-photo { min-height: 22rem; }
+  .connect-photo img { object-position: 50% 12%; }
+}
+
+@media (max-width: 760px) {
+  .connect-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .connect-photo img { object-position: 50% 0; }
+}

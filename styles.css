@@ -3547,3 +3547,201 @@ h3 { letter-spacing: -0.005em; }
 }
 
 .is-inner .band-dark .pill-list { gap: 0.6rem; }
+
+/* ===== Branded case-study PDF stories ===== */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story { border-radius: 32px; overflow: hidden; }
+
+.story-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-copy { padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.5rem, 3.5vw, 2.5rem) 1rem; }
+
+.story-logo { height: 3rem; width: auto; margin-bottom: 1.1rem; display: block; }
+
+.story-tag { margin: 0 0 0.4rem; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.story-figure {
+  margin: 0 0 0.3rem;
+  font-size: clamp(3.4rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.story h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); margin: 0 0 0.6rem; letter-spacing: -0.015em; }
+.story-text { margin: 0 0 1.1rem; max-width: 46ch; font-size: 1rem; }
+
+.story-cta {
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.story-link:hover .story-cta { transform: translateX(4px); }
+
+.story-dash {
+  display: block;
+  width: calc(100% - 2 * clamp(1.5rem, 3.5vw, 2.5rem));
+  margin: auto clamp(1.5rem, 3.5vw, 2.5rem) 0;
+  height: 15rem;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.story-link:hover .story-dash { transform: translateY(-8px); }
+
+/* EuropeLab: Baskerville serif, lab navy and leaf green on cream */
+.story--europelab { background: #f6f1e7; color: #21507f; font-family: "Libre Baskerville", Georgia, serif; }
+.story--europelab h3, .story--europelab .story-figure { color: #21507f; font-family: inherit; font-weight: 700; }
+.story--europelab .story-figure::after { content: ""; display: block; width: 4.5rem; height: 6px; margin-top: 0.8rem; border-radius: 3px; background: #6a8c3a; }
+.story--europelab .story-tag { color: #6a8c3a; font-weight: 700; }
+.story--europelab .story-text { color: #4a5f73; }
+.story--europelab .story-cta { background: #21507f; color: #fff; }
+
+/* Hexafort: black, geometric sans, terminal tags */
+.story--hexafort { background: #000; color: #fff; font-family: "Space Grotesk", var(--font-sans); }
+.story--hexafort h3, .story--hexafort .story-figure { color: #fff; font-family: inherit; font-weight: 700; }
+.story--hexafort .story-figure { letter-spacing: -0.05em; }
+.story--hexafort .story-tag { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255, 255, 255, 0.6); text-transform: none; letter-spacing: 0; }
+.story--hexafort .story-text { color: rgba(255, 255, 255, 0.78); }
+.story--hexafort .story-cta { background: #fff; color: #000; }
+
+/* Echoes of Earth: Ykone Didone serif, Barcode caps, AB InBev red */
+.story--echoes { background: #0d0806; color: #fff; }
+.story--echoes .story-logo { width: 9.5rem; height: auto; padding: 0.35rem 0.6rem; border-radius: 10px; background: #fff; }
+.story--echoes h3, .story--echoes .story-figure { color: #fff; font-family: "Playfair Display", Georgia, serif; font-weight: 700; }
+.story--echoes .story-figure { font-style: italic; letter-spacing: -0.03em; }
+.story--echoes .story-tag { font-family: "Archivo Black", var(--font-sans); color: #ff9aa2; }
+.story--echoes .story-text { color: rgba(255, 255, 255, 0.8); }
+.story--echoes .story-cta { background: #b01820; color: #fff; }
+
+/* Vurse: rounded geometric sans, violet and pink on deep indigo */
+.story--vurse { background: linear-gradient(160deg, #14102a 0%, #2b1670 100%); color: #fff; font-family: "Plus Jakarta Sans", var(--font-sans); }
+.story--vurse h3, .story--vurse .story-figure { color: #fff; font-family: inherit; font-weight: 800; }
+.story--vurse .story-figure { letter-spacing: -0.045em; background: linear-gradient(90deg, #ff5fa2, #b18cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.story--vurse .story-wordmark { margin: 0 0 1rem; font-family: inherit; font-weight: 800; font-size: 2.2rem; line-height: 1; letter-spacing: -0.05em; color: #ff5fa2; }
+.story--vurse .story-tag { color: #b18cff; font-weight: 700; }
+.story--vurse .story-text { color: rgba(255, 255, 255, 0.82); }
+.story--vurse .story-cta { background: linear-gradient(90deg, #c93a78, #5b2ab0); color: #fff; }
+
+/* ===== Skills ticker ===== */
+.skill-ticker {
+  display: flex;
+  overflow: hidden;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0.9rem 0;
+}
+
+.skill-ticker-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  list-style: none;
+  min-width: 100%;
+  justify-content: space-around;
+  animation: ticker 40s linear infinite;
+}
+
+.skill-ticker-track li {
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.skill-ticker-track li::after { content: "\2022"; margin-left: 2.5rem; opacity: 0.6; }
+
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+.skill-ticker:hover .skill-ticker-track { animation-play-state: paused; }
+
+/* ===== Tools banners and stats ===== */
+.tool-banner {
+  height: clamp(9rem, 22vw, 15rem);
+  margin-bottom: var(--space-4);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.tool-banner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tool-banner:hover img { transform: scale(1.04); }
+
+.tool-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-stats li {
+  padding: var(--space-3);
+  border-radius: 24px;
+  background: var(--band-grey);
+}
+
+.tool-stats .proof-figure { color: var(--color-accent); font-weight: 700; letter-spacing: -0.04em; }
+.tool-stats p:last-child { margin: 0; }
+
+/* ===== Education photo headers ===== */
+.edu-photo {
+  height: clamp(9rem, 20vw, 13rem);
+  margin: calc(-1 * clamp(1.5rem, 4vw, 2.75rem)) calc(-1 * clamp(1.5rem, 4vw, 2.75rem)) var(--space-3);
+  overflow: hidden;
+}
+
+.edu-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ===== Contact roles ===== */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-tile {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 28px;
+  background: #fff;
+}
+
+.role-num { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--color-accent); }
+.role-tile h3 { margin: 0.6rem 0 0.4rem; font-size: 1.3rem; }
+.role-tile p { margin: 0; color: var(--color-ink-muted); }
+.stat-band-big { margin: 0 0 0.6rem; font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.03em; color: #fff; }
+
+@media (max-width: 800px) {
+  .story-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-ticker-track { animation: none; }
+  .skill-ticker { overflow-x: auto; }
+}
+
+.is-inner .edu-card { overflow: hidden; }

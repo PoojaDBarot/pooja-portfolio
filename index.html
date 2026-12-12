@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Space+Grotesk:wght@500;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=52" />
 </head>
 <body class="is-home">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -198,18 +198,15 @@
           </li>
           <li class="capability cap-ai reveal">
             <a class="capability-link" href="project-automation.html">
-              <div class="ai-mosaic" aria-hidden="true">
-                <span class="mo mo-photo"><img src="assets/stock/cap-ai.webp" alt="" loading="lazy" /></span>
-                <span class="mo mo-dots"></span>
-                <span class="mo mo-stripes"></span>
-                <span class="mo mo-rings"></span>
-                <span class="mo mo-grid"></span>
+              <div class="cap-visual">
+                <img src="assets/stock/cap-ai.webp" alt="Glowing blue lines forming a human head" loading="lazy" />
+                <span class="cap-chip">Built with n8n</span>
               </div>
-              <div class="ai-copy">
+              <div class="cap-body">
                 <span class="cap-num" aria-hidden="true">05</span>
                 <h3>AI &amp; Automation</h3>
                 <p>n8n workflows that took reporting off my plate, including the automation behind this site.</p>
-                <span class="pill pill-light">See the automation <span aria-hidden="true">&rarr;</span></span>
+                <span class="cap-more">See the automation <span aria-hidden="true">&rarr;</span></span>
               </div>
             </a>
           </li>
@@ -315,14 +312,8 @@
     </section>
 
     <section class="connect">
-      <div class="connect-grid">
-        <span class="ct ct-stripes" aria-hidden="true"></span>
-        <span class="ct ct-photo ct-jaipur" aria-hidden="true"><img src="assets/pooja-travel-jaipur.jpg" alt="" loading="lazy" /></span>
-        <span class="ct ct-dots" aria-hidden="true"></span>
-        <span class="ct ct-photo ct-portrait" aria-hidden="true"><img src="assets/hero-portrait.jpg" alt="" loading="lazy" /></span>
-        <span class="ct ct-weave" aria-hidden="true"></span>
-        <span class="ct ct-rings" aria-hidden="true"></span>
-        <div class="ct ct-message reveal">
+      <div class="connect-card reveal">
+        <div class="connect-copy">
           <p class="kicker-label">Let&rsquo;s Connect</p>
           <h2>Open to full-time roles. Let&rsquo;s talk.</h2>
           <p class="connect-sub">The fastest way to reach me is email or LinkedIn.</p>
@@ -331,7 +322,9 @@
             <a class="pill pill-ghost" href="https://www.linkedin.com/in/poojadbarot" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
           </div>
         </div>
-        <span class="ct ct-checks" aria-hidden="true"></span>
+        <div class="connect-photo">
+          <img src="assets/hero-portrait.jpg" width="506" height="760" alt="Pooja Barot standing on a balcony" loading="lazy" />
+        </div>
       </div>
     </section>
   </main>
